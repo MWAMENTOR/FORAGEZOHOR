@@ -195,13 +195,12 @@ const SECTIONS=[
  ['Référentiels',['clients','fournisseurs','articles','depots','users']],
  ['Configuration',['parametres','journal']]
 ];
-const REF_KEYS=['clients','fournisseurs','articles','depots','chantiers','nomenclatures','decomptes','paiements','importations','avenants','couts','phases','echeanciers','documents','users','appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'];
-let me=null,cur=null,rows=[],edit=null,q='',R={},cacheReady=false,cautionTab='Tous',aoStatus='Tous',aoBuyer='Tous',selectedMarket=0,articleFamily='*',articleKind='*';
+let me=null,cur=null,rows=[],edit=null,q='',R={},cautionTab='Tous',aoStatus='Tous',aoBuyer='Tous',selectedMarket=0,articleFamily='*',articleKind='*';
 const drt=k=>me.droits[k=='bord'?'decomptes':k=='suivi'||k==='ficheMarche'?'chantiers':DOC[k]?'documents':k];
 const allowed=k=>((k!='suivi'&&k!='bord')||me.droits.decomptes)&&(!DOC[k]||!ROLEDOC[me.role]||ROLEDOC[me.role].includes(k));
 const art=id=>(R.articles||[]).find(a=>a.id==id)||{},coll=()=>DOC[cur]?'documents':cur;
 const textKey=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
-const byFamily=(a,b)=>(!a.famille)-(!b.famille)||String(a.famille||'').localeCompare(String(b.famille||''),'fr')||a.nom.localeCompare(b.nom,'fr',{numeric:true});
+const byFamily=(a,b)=>(!a.famille)-(!b.famille)||String(a.famille||'').localeCompare(String(b.famille||''),'fr')||String(a.nom).localeCompare(String(b.nom),'fr',{numeric:true});
 const families=()=>[...new Set((R.articles||[]).map(a=>a.famille).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 const familyName=name=>families().find(f=>textKey(f)===textKey(name))||String(name??'').trim();
 const familyList=()=>`<datalist id="family-list">${families().map(f=>`<option value="${esc(f)}">`).join('')}</datalist>`;
@@ -226,7 +225,7 @@ function familyForm(){
   const famille=familyName($('#family-name').value),unite=$('#family-unit').value,type=$('#family-type').value,button=$('#family-save');
   if(!famille&&from){$('#fe').textContent='Indiquez un nom de famille';return}
   button.disabled=true;
-  try{for(const a of members)await api('articles','POST',{id:a.id,nom:a.nom,famille,...(unite&&{unite}),...(type&&{type})});articleFamily=famille;await load(true);shell();toast(`${members.length} article(s) mis à jour`,'success')}
+  try{for(const a of members)await api('articles','POST',{id:a.id,nom:a.nom,famille,...(unite&&{unite}),...(type&&{type})});articleFamily=famille;await load();shell();toast(`${members.length} article(s) mis à jour`,'success')}
   catch(x){button.disabled=false;$('#fe').textContent=x.message}
  };
  $('#fm').scrollIntoView({block:'start'});
@@ -262,7 +261,7 @@ function articlesPreview({lines,skipped}){
  $('#articles-save').onclick=async()=>{
   const button=$('#articles-save');let done=0;button.disabled=true;
   const chosen=lines.map(l=>{const i=groups.indexOf(l.famille);return{...l,unite:l.unite||$(`[data-family-unit="${i}"]`).value,type:l.type||$(`[data-family-type="${i}"]`).value,kgm:0,stockMin:0}});
-  try{for(const line of chosen){await api('articles','POST',line);done++}articleFamily='*';await load(true);shell();toast(`${done} article(s) importé(s)`,'success')}
+  try{for(const line of chosen){await api('articles','POST',line);done++}articleFamily='*';await load();shell();toast(`${done} article(s) importé(s)`,'success')}
   catch(x){$('#fe').textContent=done?`Import interrompu après ${done} article(s), déjà enregistrés : ${x.message}`:x.message}
  };
  $('#fm').scrollIntoView({block:'start'});
@@ -402,7 +401,7 @@ function printImportation(d){
  const row=(name,amount,devise,taux,fees,total)=>`<tr><td>${esc(name)}</td><td class="num">${pf(amount)}</td><td>${esc(devise)}</td><td class="num">${pf(taux)}</td><td class="num">${pf(fees)}</td><td class="num">${pf(total)} DH</td><td class="num">${pf(totals.total?total/totals.total*100:0)} %</td></tr>`;
  const costs=[
   ...(d.paiements||[]).map((p,i)=>row(`Achat marchandise FOB — tranche ${i+1}${p.date?` (${pd(p.date)})`:''}`,p.montant,currency,p.taux,p.frais,Number(p.montant)*Number(p.taux)+Number(p.frais||0))),
-  row('Fret international',d.fret.montant,d.fret.devise,d.fret.devise==='MAD'?1:d.fret.taux,0,Number(d.fret.montant)*(d.fret.devise==='MAD'?1:d.fret.taux)),
+  row('Fret international',d.fret.montant,d.fret.devise,d.fret.devise==='MAD'?1:d.fret.taux,0,Number(d.fret.montant)*(d.fret.devise==='MAD'?1:Number(d.fret.taux))),
   row('Transport routier',d.transport.montant,'MAD',1,0,d.transport.montant),
   row('Droits d’importation (DI)',d.douane.di,'MAD',1,0,d.douane.di),
   row('Taxe parafiscale (TPI)',d.douane.tpi,'MAD',1,0,d.douane.tpi),
@@ -571,7 +570,7 @@ function bpdePreview(market,{lines,skipped,errors}){
  $('#no').onclick=()=>{$('#fm').innerHTML=''};
  save.onclick=async()=>{
   let done=0;save.disabled=true;
-  try{for(const{numero,...price}of lines){await api('bordereauPrix','POST',{chantier:market.id,...price,...(append?.checked?{}:{numero})});done++}await load(true);shell();toast(`${done} prix importés dans le bordereau`,'success')}
+  try{for(const{numero,...price}of lines){await api('bordereauPrix','POST',{chantier:market.id,...price,...(append?.checked?{}:{numero})});done++}await load();shell();toast(`${done} prix importés dans le bordereau`,'success')}
   catch(x){$('#fe').textContent=done?`Import interrompu après ${done} ligne(s), déjà enregistrées : ${x.message}`:x.message}
  };
  $('#fm').scrollIntoView({block:'start'});
@@ -579,7 +578,7 @@ function bpdePreview(market,{lines,skipped,errors}){
 function parsePriceCsv(text){
  const source=String(text).replace(/^\uFEFF/,'').trim();if(!source)throw new Error('Le fichier CSV est vide');
  const delimiter=(source.split(/\r?\n/,1)[0].match(/;/g)||[]).length>0?';':',',rows=[];let row=[],cell='',quoted=false;
- for(let i=0;i<source.length;i++){const ch=source[i];if(ch==='"'&"ed&&source[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted){row.push(cell.trim());cell=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&source[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==''))rows.push(row);row=[];cell=''}else cell+=ch}
+ for(let i=0;i<source.length;i++){const ch=source[i];if(ch==='"'&&quoted&&source[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted){row.push(cell.trim());cell=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&source[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==''))rows.push(row);row=[];cell=''}else cell+=ch}
  if(quoted)throw new Error('Guillemet non fermé dans le fichier CSV');row.push(cell.trim());if(row.some(v=>v!==''))rows.push(row);
  if(rows.length<2)throw new Error('Le CSV doit contenir une ligne d’en-tête et au moins un prix');
  const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''),headers=rows[0].map(normalize),find=names=>headers.findIndex(h=>names.includes(h));
@@ -591,38 +590,10 @@ function parsePriceCsv(text){
 function priceImportForm(){
  $('#fm').innerHTML=`<div class="form market-form"><b>Importer le bordereau depuis un CSV</b><label>Marché *</label><select id="price-import-market"><option value="">Choisir un marché</option>${(R.chantiers||[]).map(m=>`<option value="${m.id}">${esc(m.reference||m.nom)} — ${esc(m.nom)}</option>`).join('')}</select><label>Fichier CSV *</label><input id="price-import-file" type="file" accept=".csv,text/csv"><p class="form-help">En-têtes requis : designation, unite, quantite, puHT. Le séparateur peut être une virgule ou un point-virgule. Les numéros de prix seront générés automatiquement.</p><p class="err" id="price-import-error"></p><button class="btn" id="price-import-save">Importer</button> <button class="btn sec" id="price-import-cancel">Annuler</button></div>`;
  $('#price-import-cancel').onclick=()=>{$('#fm').innerHTML=''};
- $('#price-import-save').onclick=async()=>{let imported=0;try{const market=Number($('#price-import-market').value),file=$('#price-import-file').files[0];if(!market)throw new Error('Sélectionnez un marché');if(!file)throw new Error('Choisissez un fichier CSV');const prices=parsePriceCsv(await file.text());for(const price of prices){await api('bordereauPrix','POST',{chantier:market,...price});imported++}alert(`${imported} ligne(s) importée(s) dans le bordereau.`);await load(true);shell()}catch(error){$('#price-import-error').textContent=imported?`Import interrompu après ${imported} ligne(s) : ${error.message}`:error.message}};
+ $('#price-import-save').onclick=async()=>{let imported=0;try{const market=Number($('#price-import-market').value),file=$('#price-import-file').files[0];if(!market)throw new Error('Sélectionnez un marché');if(!file)throw new Error('Choisissez un fichier CSV');const prices=parsePriceCsv(await file.text());for(const price of prices){await api('bordereauPrix','POST',{chantier:market,...price});imported++}alert(`${imported} ligne(s) importée(s) dans le bordereau.`);await load();shell()}catch(error){$('#price-import-error').textContent=imported?`Import interrompu après ${imported} ligne(s) : ${error.message}`:error.message}};
 }
-async function fetchIndividualRefs(){
- for(const k of REF_KEYS)if(me.droits[k])R[k]=await api(k);
- if(me.droits.stock)R.stock=await api('stock');
- if(me.droits.alertes)R.alertes=await api('alertes');
- if(me.droits.journal)R.journal=await api('journal');
- R.parametres=await api('parametres');
-}
-async function refs(force=false){
- if(!force&&cacheReady)return;
- try{
-  const res=await fetch('/api/init');
-  if(!res.ok)throw new Error('init unavailable');
-  const data=await res.json();
-  if(!data||typeof data!=='object')throw new Error('invalid init payload');
-  for(const k of REF_KEYS)if(me.droits[k]&&Array.isArray(data[k]))R[k]=data[k];
-  if(me.droits.stock&&data.stock!==undefined)R.stock=data.stock;
-  if(me.droits.alertes&&data.alertes!==undefined)R.alertes=data.alertes;
-  if(me.droits.journal&&Array.isArray(data.journal))R.journal=data.journal;
-  R.parametres=data.parametres??await api('parametres');
-  // Si une clé attendue manque dans /api/init, complète avec l'appel individuel.
-  for(const k of REF_KEYS)if(me.droits[k]&&!Array.isArray(R[k]))R[k]=await api(k);
-  if(me.droits.stock&&!R.stock)R.stock=await api('stock');
-  if(me.droits.alertes&&!R.alertes)R.alertes=await api('alertes');
-  if(me.droits.journal&&!Array.isArray(R.journal))R.journal=await api('journal');
- }catch(_){
-  await fetchIndividualRefs();
- }
- cacheReady=true;
-}
-async function load(force=false){await refs(force);E.stock.f=[['famille','Famille'],['nom','Article'],['unite','Unité'],...(R.depots||[]).map(d=>['d'+d.id,d.nom])];
+async function refs(){for(const k of['clients','fournisseurs','articles','depots','chantiers','nomenclatures','decomptes','paiements','importations','avenants','couts','phases','echeanciers','documents','users','appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'])if(me.droits[k])R[k]=await api(k);if(me.droits.stock)R.stock=await api('stock');if(me.droits.alertes)R.alertes=await api('alertes');if(me.droits.journal)R.journal=await api('journal');R.parametres=await api('parametres')}
+async function load(){await refs();E.stock.f=[['famille','Famille'],['nom','Article'],['unite','Unité'],...(R.depots||[]).map(d=>['d'+d.id,d.nom])];
  if(articleFamily!=='*'&&!(R.articles||[]).some(a=>(a.famille||'')===articleFamily))articleFamily='*';
  rows=cur=='suivi'?(R.chantiers||[]).map(c=>{const{billed,paid,due}=marketTotals(c);return{id:c.id,nom:c.nom,client:c.client,net:billed.toFixed(2),paye:paid.toFixed(2),reste:due.toFixed(2)}})
  :cur=='bord'?bord():cur=='stock'?[...R.articles].sort(byFamily).map(a=>{const o={id:a.id,famille:a.famille,nom:a.nom,unite:a.unite};R.depots.forEach(d=>o['d'+d.id]=R.stock[a.id+':'+d.id]||0);return o})
@@ -670,21 +641,21 @@ function docForm(r){const D=DOC[cur],L=(r.lignes||[]).map(l=>({...l})),ro=r.stat
  if(!D.fab){$('#ln').addEventListener('input',upd);$('#ln').addEventListener('click',()=>setTimeout(upd));upd()}
  if($('#pr'))$('#pr').onclick=()=>printDoc(r);
  const save=async()=>{const b=collect();b.id=r.id;b.type=cur;if(!D.fab)b.lignes=L;if(invoice&&!r.id)b.regle=0;return(await api('documents','POST',b)).id},
- go=async f=>{try{await f();edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}},
- refreshInvoice=async()=>{await load(true);shell();const updated=R.documents.find(d=>d.id==r.id);if(updated)form(updated)};
+ go=async f=>{try{await f();edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}},
+ refreshInvoice=async()=>{await load();shell();const updated=R.documents.find(d=>d.id==r.id);if(updated)form(updated)};
  $('#no').onclick=()=>{edit=null;$('#fm').innerHTML=''};
  if($('#ok'))$('#ok').onclick=()=>go(save);
  if($('#va'))$('#va').onclick=()=>go(async()=>{await api('action','POST',{id:await save(),a:'valider'})});
- if($('#nx'))$('#nx').onclick=async()=>{try{await api('action','POST',{id:r.id,a:'suivant'});cur=D.nt;edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+ if($('#nx'))$('#nx').onclick=async()=>{try{await api('action','POST',{id:r.id,a:'suivant'});cur=D.nt;edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
  if($('#save-due'))$('#save-due').onclick=async()=>{try{await api('action','POST',{id:r.id,a:'echeance',echeance:$('#invoice-due').value});await refreshInvoice()}catch(x){$('#fe').textContent=x.message}};
  if($('#pay-invoice'))$('#pay-invoice').onclick=async()=>{try{await api('action','POST',{id:r.id,a:'regler',montant:Number($('#invoice-payment').value)});await refreshInvoice()}catch(x){$('#fe').textContent=x.message}}}
 function nomForm(r){const L=(r.lignes||[]).map(l=>({...l})),others=(R.nomenclatures||[]).filter(n=>n.art!=r.art);
- $('#fm').innerHTML=`<div class="form" style="max-width:640px">${sel(r,'art','Article fini','articles')}<label>Frais par unité fabriquée (DH)</label><input data-k="frais" type="number" step="any" value="${r.frais??0}">${others.length?`<label>Copier les composants d’un autre article</label><select id="bom-copy"><option value="">—</option>${others.map(n=>`<option value="${n.id}">${esc(art(n.art).nom||'Article')}</option>`).join('')}</select>`:''}<label id="bom-title"></label><div id="ln"></div><p class="err" id="fe"></p><button type="button" class="btn" id="ok">Enregistrer</button> <button type="button" class="btn sec" id="no">Annuler</button></div>`;
+ $('#fm').innerHTML=`<div class="form" style="max-width:640px">${sel(r,'art','Article fini','articles')}<label>Frais par unité fabriquée (DH)</label><input data-k="frais" type="number" step="any" value="${r.frais??0}">${others.length?`<label>Copier les composants d’un autre article</label><select id="bom-copy"><option value="">—</option>${others.map(n=>`<option value="${n.id}">${esc(art(n.art).nom||'Article')}</option>`).join('')}</select>`:''}<label id="bom-title"></label><div id="ln"></div><p class="err" id="fe"></p><button class="btn" id="ok">Enregistrer</button> <button class="btn sec" id="no">Annuler</button></div>`;
  const product=$('#fm [data-k="art"]'),title=()=>{$('#bom-title').textContent=`Composants pour 1 ${art(product.value).unite||'unité'} de l’article fabriqué`};
  product.onchange=title;title();
  if($('#bom-copy'))$('#bom-copy').onchange=e=>{const source=others.find(n=>n.id==e.target.value);if(!source)return;L.splice(0,L.length,...source.lignes.map(l=>({...l})));$('#fm [data-k="frais"]').value=source.frais??0;linesEd($('#ln'),L,false,isComponent)};
  linesEd($('#ln'),L,false,isComponent);$('#no').onclick=()=>{edit=null;$('#fm').innerHTML=''};
- $('#ok').onclick=async()=>{try{const b=collect();b.id=r.id;b.lignes=L;await api('nomenclatures','POST',b);edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}}}
+ $('#ok').onclick=async()=>{try{const b=collect();b.id=r.id;b.lignes=L;await api('nomenclatures','POST',b);edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}}}
 function importContent(list,rw){
  if(!list.length)return`<div class="vide"><div class="empty-mark">${q?'⌕':'+'}</div><strong>${q?'Aucun résultat trouvé':'Aucun dossier d’importation'}</strong><span>${q?'Essayez avec un autre terme de recherche.':rw?'Créez un dossier pour suivre les paiements, frais et articles importés.':'Les dossiers apparaîtront ici.'}</span>${rw&&!q?'<button class="btn" id="create-first">Nouveau dossier</button>':''}${q?'<button class="btn sec" id="clear-search">Effacer la recherche</button>':''}</div>`;
  return`<div class="content-panel"><table><thead><tr><th>N° dossier</th><th>Fournisseur</th><th>Incoterm</th><th>Arrivée</th><th>Coût rendu usine</th><th>Coefficient</th><th>Statut</th>${rw?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(d=>`<tr><td><strong>${esc(d.reference)}</strong></td><td>${esc(d.fournisseurNom)}</td><td>${esc(d.incoterm||'—')}</td><td>${pd(d.eta)}</td><td>${pf(d.coutGlobal)} DH</td><td>${Number(d.coefficient||0).toFixed(4)}</td><td><span class="status-pill ${d.statut==='Clôturé'?'valide':'brouillon'}">${esc(d.statut)}</span></td>${rw?`<td class="import-actions"><button class="btn sec" data-import-pdf="${d.id}">PDF</button><button class="btn sec" data-import-xlsx="${d.id}">Excel</button>${d.statut==='Brouillon'?`<button class="btn sec" data-import-edit="${d.id}">Modifier</button><button class="btn" data-import-close="${d.id}">Clôturer</button><button class="btn del" data-import-delete="${d.id}">Supprimer</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
@@ -722,7 +693,7 @@ function importForm(r){
  $('#fm').querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{d[i.dataset.k]=i.dataset.r?Number(i.value):i.value;if(i.dataset.k==='devise'){drawPayments();drawArticles();preview()}});
  preview();
  $('#cancel-import').onclick=()=>{$('#fm').innerHTML='';edit=null};
- $('#save-import').onclick=async()=>{try{const b=collect();b.id=r.id;b.reference=r.reference;b.paiements=d.paiements;b.articles=d.articles;b.fret=d.fret;b.transport=d.transport;b.douane=d.douane;b.transitaire=d.transitaire;b.pieces=d.pieces;await api('importations','POST',b);edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+ $('#save-import').onclick=async()=>{try{const b=collect();b.id=r.id;b.reference=r.reference;b.paiements=d.paiements;b.articles=d.articles;b.fret=d.fret;b.transport=d.transport;b.douane=d.douane;b.transitaire=d.transitaire;b.pieces=d.pieces;await api('importations','POST',b);edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
 }
 const $$=s=>document.querySelectorAll(s);
 function paramForm(r){
@@ -737,9 +708,9 @@ function paramForm(r){
   const reader=new FileReader();reader.onload=()=>{logo=String(reader.result);$('#fe').textContent='';preview()};reader.onerror=()=>{$('#fe').textContent='Impossible de lire le fichier du logo.'};reader.readAsDataURL(file)};
  $('#remove-logo').onclick=()=>{logo='';$('#logo-file').value='';preview()};
  $('#cancel-settings').onclick=()=>{edit=null;$('#fm').innerHTML=''};
- $('#save-settings').onclick=async()=>{const b=collect();b.logo=logo;try{await api('parametres','POST',b);R.parametres={...R.parametres,...b};edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+ $('#save-settings').onclick=async()=>{const b=collect();b.logo=logo;try{await api('parametres','POST',b);R.parametres={...R.parametres,...b};edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
 }
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function api(u,m='GET',b){const r=await fetch('/api/'+u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
  const d=await r.json();if(!r.ok)throw new Error(d.erreur||'Erreur');
  if(m==='DELETE')toast('Supprimé','success');else if(m==='POST'&&u!=='login'&&u!=='logout')toast('Enregistré','success');
@@ -750,17 +721,17 @@ const el=$('#toast');if(!el)return;
 el.textContent=message;el.className=`toast ${type} show`;clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>el.className='toast',4000);
 }
-function loginView(){cacheReady=false;R={};$('#root').innerHTML=`<div class="login"><div class="login-brand"><span class="brand-mark" aria-hidden="true">FZ</span><h1>FORAGE ZOHOUR</h1></div><p>Connexion à l’application de gestion</p>
+function loginView(){$('#root').innerHTML=`<div class="login"><div class="login-brand"><span class="brand-mark" aria-hidden="true">FZ</span><h1>FORAGE ZOHOUR</h1></div><p>Connexion à l’application de gestion</p>
 <form id="login-form"><label for="l">Identifiant</label><input id="l" name="username" autocomplete="username" required autofocus>
 <label for="p">Mot de passe</label><input id="p" name="password" type="password" autocomplete="current-password" required>
 <p class="err" id="e" role="alert"></p><button class="btn" id="go" type="submit">Se connecter</button></form></div>`;
  const go=async(e)=>{e?.preventDefault();if(!$('#l').value.trim()||!$('#p').value)return;const button=$('#go');button.disabled=true;button.textContent='Connexion…';
-  try{me=await api('login','POST',{login:$('#l').value,pass:$('#p').value});cacheReady=false;R={};toast('Connexion réussie','success');start()}
+  try{me=await api('login','POST',{login:$('#l').value,pass:$('#p').value});toast('Connexion réussie','success');start()}
   catch(x){$('#e').textContent=x.message;$('#p').select()}
   finally{button.disabled=false;button.textContent='Se connecter'}};
  $('#login-form').onsubmit=go}
 function start(){navigate(ORD.find(k=>E[k]&&drt(k)&&allowed(k)))}
-async function navigate(k,force=false){cur=k;edit=null;q='';await load(force);shell();window.scrollTo(0,0)}
+async function navigate(k){cur=k;edit=null;q='';await load();shell();window.scrollTo(0,0)}
 function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)==='rw'&&!['suivi','stock','bord'].includes(cur),newAllowed=rw&&!['attachements','facturesMarche','ficheMarche'].includes(cur),e=E[cur];
  const cols=e.f.filter(f=>!LIST_COLS[cur]||LIST_COLS[cur].includes(f[0])).filter(f=>f[0]!=='reference'||rows.some(r=>r.reference)).filter(f=>f[2]!=='p'&&(rows.length==0||rows.some(r=>r[f[0]]!==undefined)||!['prix'].includes(f[0])));
  const heads=scope=>cols.map(f=>`<th${scope}${isNum(f)?' class="num"':''}>${f[1]}</th>`).join('');
@@ -795,11 +766,10 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
  <section class="page-head"><div><h1>${e.t}</h1><p>${cur=='bord'?'Vue d’ensemble de votre activité':cur=='parametres'?'Coordonnées utilisées dans les documents et les PDF':cur=='alertes'?'Stocks, factures échues et soldes de marchés à surveiller':cur=='journal'?'Historique des actions enregistrées dans la gestion':`${section} · ${rw?'Gérez et consultez vos fiches':'Consultez les informations disponibles'}`}</p></div></section>
  ${tabs}
  ${['decomptes','paiements'].includes(cur)?'<p class="err">Ancien écran, conservé pour l’historique : ses saisies ne comptent plus dans les totaux. Utilisez « Factures de marchés » et « Encaissements ».</p>':''}
- <div class="bar">${['bord','parametres','alertes'].includes(cur)?'':`<div class="search-wrap"><input id="q" type="search" aria-label="Rechercher dans ${e.t}" placeholder="Rechercher dans ${e.t.toLowerCase()}…" value="${esc(q)}"></div><span class="result-count" id="result-count">${list.length} ${list.length==1?'résultat':'résultats'}</span>`}${newAllowed?`<button class="btn" id="new">${cur=='parametres'?'Configurer l’impression':'+ Ajouter'}</button>`:''}${cur==='articles'?articleTools(rw):''}${cur==='bordereauPrix'&&rw?'<button class="btn sec" id="import-prices">Importer CSV</button>':''}${cur=='stock'?'<button class="btn sec" id="print-report">Imprimer l’état du stock</button>':''}${cur=='suivi'?'<button class="btn sec" id="export-summary">Exporter le récapitulatif (CSV)</button>':''}<button class="btn sec" id="refresh-data" title="Recharger depuis le serveur">Actualiser</button>${cur=='bord'&&me.role=='patron'?'<button class="btn sec" id="backup">Sauvegarder les données</button>':''}</div>
+ <div class="bar">${['bord','parametres','alertes'].includes(cur)?'':`<div class="search-wrap"><input id="q" type="search" aria-label="Rechercher dans ${e.t}" placeholder="Rechercher dans ${e.t.toLowerCase()}…" value="${esc(q)}"></div><span class="result-count" id="result-count">${list.length} ${list.length==1?'résultat':'résultats'}</span>`}${newAllowed?`<button class="btn" id="new">${cur=='parametres'?'Configurer l’impression':'+ Ajouter'}</button>`:''}${cur==='articles'?articleTools(rw):''}${cur==='bordereauPrix'&&rw?'<button class="btn sec" id="import-prices">Importer CSV</button>':''}${cur=='stock'?'<button class="btn sec" id="print-report">Imprimer l’état du stock</button>':''}${cur=='suivi'?'<button class="btn sec" id="export-summary">Exporter le récapitulatif (CSV)</button>':''}${cur=='bord'&&me.role=='patron'?'<button class="btn sec" id="backup">Sauvegarder les données</button>':''}</div>
  <div id="fm"></div><div id="data-view">${content()}</div></main></div>`;
  document.querySelectorAll('nav a[data-k]').forEach(a=>a.onclick=()=>navigate(a.dataset.k));
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
- if($('#refresh-data'))$('#refresh-data').onclick=async()=>{try{await load(true);shell();toast('Données actualisées','success')}catch(x){toast(x.message)}};
  if($('#family-filter'))$('#family-filter').onchange=async e=>{articleFamily=e.target.value;edit=null;await load();shell()};
  if($('#kind-filter'))$('#kind-filter').onchange=async e=>{articleKind=e.target.value;edit=null;await load();shell()};
  if($('#edit-family'))$('#edit-family').onclick=familyForm;
@@ -825,19 +795,19 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
   document.querySelectorAll('[data-caution-tab]').forEach(b=>b.onclick=()=>{cautionTab=b.dataset.cautionTab;$('#data-view').innerHTML=content();bindRows()});
   if($('#export-table'))$('#export-table').onclick=()=>exportCsv(cur==='appelsOffres'?(R.appelsOffres||[]):(R.cautions||[]),cur==='appelsOffres'?'appels-offres.csv':'cautions.csv');
   if($('#generate-from-source'))$('#generate-from-source').onclick=async()=>{try{await generateFromSource(cur)}catch(x){alert(x.message)}};
-  document.querySelectorAll('[data-market-validate]').forEach(b=>b.onclick=async()=>{try{await api('marche/valider','POST',{collection:cur,id:Number(b.dataset.marketValidate)});await load(true);shell()}catch(x){alert(x.message)}});
-  document.querySelectorAll('[data-market-unlock]').forEach(b=>b.onclick=async()=>{try{await api('marche/deverrouiller','POST',{collection:cur,id:Number(b.dataset.marketUnlock)});await load(true);shell()}catch(x){alert(x.message)}});
+  document.querySelectorAll('[data-market-validate]').forEach(b=>b.onclick=async()=>{try{await api('marche/valider','POST',{collection:cur,id:Number(b.dataset.marketValidate)});await load();shell()}catch(x){alert(x.message)}});
+  document.querySelectorAll('[data-market-unlock]').forEach(b=>b.onclick=async()=>{try{await api('marche/deverrouiller','POST',{collection:cur,id:Number(b.dataset.marketUnlock)});await load();shell()}catch(x){alert(x.message)}});
   if($('#clear-search'))$('#clear-search').onclick=()=>{q='';$('#q').value='';list=rows.slice();$('#data-view').innerHTML=content();$('#result-count').textContent=`${list.length} ${list.length==1?'résultat':'résultats'}`;bindRows()};
   document.querySelectorAll('[data-import-pdf]').forEach(b=>b.onclick=()=>printImportation((R.importations||[]).find(d=>d.id==b.dataset.importPdf)));
   document.querySelectorAll('[data-import-xlsx]').forEach(b=>b.onclick=async()=>{try{await downloadImportation((R.importations||[]).find(d=>d.id==b.dataset.importXlsx))}catch(x){alert(x.message)}});
   document.querySelectorAll('[data-import-edit]').forEach(b=>b.onclick=()=>form((R.importations||[]).find(d=>d.id==b.dataset.importEdit)));
-  document.querySelectorAll('[data-import-close]').forEach(b=>b.onclick=async()=>{if(!confirm('Clôturer ce dossier ? Les montants seront figés et le stock ainsi que le coût moyen des articles seront mis à jour.'))return;try{await api('importations/cloturer','POST',{id:Number(b.dataset.importClose)});await load(true);shell()}catch(x){alert(x.message)}});
-  document.querySelectorAll('[data-import-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce dossier brouillon ?'))return;try{await api('importations?id='+b.dataset.importDelete,'DELETE');await load(true);shell()}catch(x){alert(x.message)}});
+  document.querySelectorAll('[data-import-close]').forEach(b=>b.onclick=async()=>{if(!confirm('Clôturer ce dossier ? Les montants seront figés et le stock ainsi que le coût moyen des articles seront mis à jour.'))return;try{await api('importations/cloturer','POST',{id:Number(b.dataset.importClose)});await load();shell()}catch(x){alert(x.message)}});
+  document.querySelectorAll('[data-import-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce dossier brouillon ?'))return;try{await api('importations?id='+b.dataset.importDelete,'DELETE');await load();shell()}catch(x){alert(x.message)}});
   document.querySelectorAll('[data-bom]').forEach(b=>b.onclick=()=>{const id=Number(b.dataset.bom);edit=null;nomForm(bomOf(id)||{art:id});$('#fm').scrollIntoView({block:'start'})});
   document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(list.find(r=>r.id==b.dataset.e)));
   document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printRecord(list.find(r=>r.id==b.dataset.print)));
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer cette fiche ?'))return;
-   try{await api(coll()+'?id='+b.dataset.d,'DELETE');await load(true);shell()}catch(x){alert(x.message)}});bindMarketButtons()};
+   try{await api(coll()+'?id='+b.dataset.d,'DELETE');await load();shell()}catch(x){alert(x.message)}});bindMarketButtons()};
  if($('#q'))$('#q').oninput=e=>{q=e.target.value;list=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));$('#data-view').innerHTML=content();$('#result-count').textContent=`${list.length} ${list.length==1?'résultat':'résultats'}`;bindRows()};
   if(newAllowed)$('#new').onclick=()=>form(cur==='parametres'?(R.parametres||{nom:'FORAGE ZOHOUR',tva:20}):{});
   bindRows();
@@ -856,7 +826,7 @@ async function generateFromSource(target,marketId){
  if(!eligible.length)throw new Error('Aucun document source disponible sans document déjà généré.');
  $('#fm').innerHTML=`<div class="form"><b>Choisissez ${sourceColl==='situations'?'la situation':'l’attachement'} à utiliser</b>${eligible.map(source=>`<button type="button" class="btn sec source-choice" data-source="${source.id}">${esc(source.numero)} · ${pd(source.date)} · ${esc((R.chantiers||[]).find(m=>m.id===source.chantier)?.nom||'Marché')}</button>`).join('')}<p class="err" id="fe"></p><button type="button" class="btn sec" id="no">Annuler</button></div>`;
  $('#no').onclick=()=>{$('#fm').innerHTML=''};
- document.querySelectorAll('[data-source]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('marche/generer','POST',{type:target,sourceId:Number(b.dataset.source)});await load(true);shell()}catch(x){b.disabled=false;$('#fe').textContent=x.message}});
+ document.querySelectorAll('[data-source]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('marche/generer','POST',{type:target,sourceId:Number(b.dataset.source)});await load();shell()}catch(x){b.disabled=false;$('#fe').textContent=x.message}});
  $('#fm').scrollIntoView({block:'start'});
 }
 function bindMarketButtons(){
@@ -873,7 +843,7 @@ function bindMarketButtons(){
  if($('#print-market-file'))$('#print-market-file').onclick=()=>{const m=(R.chantiers||[]).find(x=>x.id===selectedMarket);if(m)printMarket(m)};
 }
 function marketLockActions(r){if(r.id&&['Signée','Validée','Clôturée'].includes(r.statut))return me.role==='patron'?`<button class="btn" id="unlock-market">Déverrouiller (patron)</button>`:`<p class="form-help">Document verrouillé. Seul le patron peut le déverrouiller.</p>`;return`<button class="btn" id="save-market">Enregistrer</button>`}
-function bindMarketUnlock(r){if($('#unlock-market'))$('#unlock-market').onclick=async()=>{try{await api('marche/deverrouiller','POST',{collection:cur,id:r.id});await load(true);form((R[cur]||[]).find(x=>x.id===r.id)||r)}catch(x){$('#fe').textContent=x.message}}}
+function bindMarketUnlock(r){if($('#unlock-market'))$('#unlock-market').onclick=async()=>{try{await api('marche/deverrouiller','POST',{collection:cur,id:r.id});await load();form((R[cur]||[]).find(x=>x.id===r.id)||r)}catch(x){$('#fe').textContent=x.message}}}
 function marketForm(r){
  if(cur==='cautions'){
   const account=R.comptesBancaires||[],pdf=r.pdf||'';
@@ -885,7 +855,7 @@ function marketForm(r){
   drawLink();cautionType.onchange=()=>{selectedLinkId='';drawLink()};
   $('#cancel-market').onclick=()=>{$('#fm').innerHTML='';edit=null};
   if($('#print-caution'))$('#print-caution').onclick=()=>printCaution(r);
-  $('#save-market').onclick=async()=>{try{const b=collect(),linked=linkedRecord(),sourceAO=cautionType.value==='provisoire'?linked:(R.appelsOffres||[]).find(x=>x.id===linked?.aoOrigine);b.id=r.id;b.lienType=cautionType.value==='provisoire'?'Appel d’offres':'Marché';b.lienId=Number(b.lienId);b.acheteurPublic=linked?.acheteurPublic||linked?.maitreOuvrage||linked?.nom||'';b.groupement=sourceAO?.groupement===true||sourceAO?.groupement==='Oui'?'Oui':'Non';b.dateJugement=sourceAO?.dateJugement||r.dateJugement||'';if(!b.dateDemande)b.dateDemande=r.dateDemande||new Date().toISOString().slice(0,10);const f=$('#caution-pdf').files[0];if(f){if(f.type!=='application/pdf'||f.size>10*1024*1024)throw new Error('Choisissez un PDF de 10 Mo maximum');b.pdf=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Lecture du PDF impossible'));reader.readAsDataURL(f)})}else if(pdf)b.pdf=pdf;await api(cur,'POST',b);edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+  $('#save-market').onclick=async()=>{try{const b=collect(),linked=linkedRecord(),sourceAO=cautionType.value==='provisoire'?linked:(R.appelsOffres||[]).find(x=>x.id===linked?.aoOrigine);b.id=r.id;b.lienType=cautionType.value==='provisoire'?'Appel d’offres':'Marché';b.lienId=Number(b.lienId);b.acheteurPublic=linked?.acheteurPublic||linked?.maitreOuvrage||linked?.nom||'';b.groupement=sourceAO?.groupement===true||sourceAO?.groupement==='Oui'?'Oui':'Non';b.dateJugement=sourceAO?.dateJugement||r.dateJugement||'';if(!b.dateDemande)b.dateDemande=r.dateDemande||new Date().toISOString().slice(0,10);const f=$('#caution-pdf').files[0];if(f){if(f.type!=='application/pdf'||f.size>10*1024*1024)throw new Error('Choisissez un PDF de 10 Mo maximum');b.pdf=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Lecture du PDF impossible'));reader.readAsDataURL(f)})}else if(pdf)b.pdf=pdf;await api(cur,'POST',b);edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
   return;
  }
  if(cur==='situations'){
@@ -898,7 +868,7 @@ function marketForm(r){
   const update=()=>{let sum=0;const byLine={};document.querySelectorAll('[data-price]').forEach(i=>{byLine[i.dataset.price]=(byLine[i.dataset.price]||0)+Number(i.value||0)});Object.entries(byLine).forEach(([k,v])=>{sum+=v;const cell=document.querySelector(`[data-line-total="${CSS.escape(k)}"]`);if(cell)cell.textContent=pf(v)});if($('#situation-total'))$('#situation-total').textContent=`Total quantités réalisées : ${pf(sum)}`;const over=(R.bordereauPrix||[]).filter(p=>p.chantier===Number(marketInput.value)&&(byLine[p.numero]||0)>Number(p.quantite));if($('#situation-over'))$('#situation-over').textContent=over.length?`Attention, quantité prévue dépassée : ${over.map(p=>`prix ${p.numero} (${byLine[p.numero]} pour ${p.quantite} prévu)`).join(', ')}.`:''};
   marketInput.onchange=()=>{oldLines.length=0;if(!r.id){const names=[].concat((R.chantiers||[]).find(x=>x.id==marketInput.value)?.localites||[]).join(',').split(',').map(x=>x.trim()).filter(Boolean);locations.splice(0,locations.length,...(names.length?names:['Localité 1']))}draw()};$('#add-locality').onclick=()=>{locations.push(`Localité ${locations.length+1}`);draw()};draw();
   $('#cancel-market').onclick=()=>{$('#fm').innerHTML='';edit=null};
-  if($('#save-market'))$('#save-market').onclick=async()=>{try{const selected=Number(marketInput.value);if(!selected)throw new Error('Sélectionnez un marché');const lines=(R.bordereauPrix||[]).filter(p=>p.chantier===selected).map(p=>{const localites={};locations.forEach(place=>{const input=[...document.querySelectorAll('[data-price]')].find(i=>i.dataset.price==p.numero&&i.dataset.place===place);localites[place]=Number(input?.value||0)});return{numero:p.numero,designation:p.designation,unite:p.unite,quantite:Object.values(localites).reduce((a,b)=>a+b,0),localites}}),sig={};['entreprise','bet','maitreOuvrage'].forEach(k=>sig[k]={nom:$(`[data-sign="${k}"]`).value,date:$(`[data-sign-date="${k}"]`).value});await api(cur,'POST',{id:r.id,chantier:selected,date:$('#situation-date').value,lignes:lines,signatures:sig,statut:$('#situation-status')?.value||'Brouillon'});edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+  if($('#save-market'))$('#save-market').onclick=async()=>{try{const selected=Number(marketInput.value);if(!selected)throw new Error('Sélectionnez un marché');const lines=(R.bordereauPrix||[]).filter(p=>p.chantier===selected).map(p=>{const localites={};locations.forEach(place=>{const input=[...document.querySelectorAll('[data-price]')].find(i=>i.dataset.price==p.numero&&i.dataset.place===place);localites[place]=Number(input?.value||0)});return{numero:p.numero,designation:p.designation,unite:p.unite,quantite:Object.values(localites).reduce((a,b)=>a+b,0),localites}}),sig={};['entreprise','bet','maitreOuvrage'].forEach(k=>sig[k]={nom:$(`[data-sign="${k}"]`).value,date:$(`[data-sign-date="${k}"]`).value});await api(cur,'POST',{id:r.id,chantier:selected,date:$('#situation-date').value,lignes:lines,signatures:sig,statut:$('#situation-status')?.value||'Brouillon'});edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
   bindMarketUnlock(r);
   return;
  }
@@ -911,7 +881,7 @@ function marketForm(r){
   const calculate=()=>{const selected=Number(msel.value),lines=prices.filter(p=>p.chantier===selected).map(p=>{const q=Number(document.querySelector(`[data-dec-part="${CSS.escape(String(p.numero))}"]`)?.value||0),cumul=Number(document.querySelector(`[data-dec-total="${CSS.escape(String(p.numero))}"]`)?.value||0),v=q*Number(p.puHT||0);const cell=document.querySelector(`[data-dec-value="${CSS.escape(String(p.numero))}"]`);if(cell)cell.textContent=pf(v)+' DH';return{numero:p.numero,designation:p.designation,quantitePartielle:q,quantiteCumul:cumul,puHT:Number(p.puHT||0),montantHT:v}}),ht=lines.reduce((s,x)=>s+x.montantHT,0),market=R.chantiers.find(x=>x.id===selected),vatRate=Number(market?.tva??R.parametres?.tva??20),ttc=Math.round(ht*(100+vatRate))/100,prior=(R.decomptesProvisoires||[]).filter(x=>x.chantier===selected&&x.id!==r.id).reduce((s,x)=>s+Number(x.retenue||0),0),ceiling=Number(market?.plafondRG||marketTTC(market)*.07),suggestion=Math.min(Math.round(ttc*.1*100)/100,Math.max(0,ceiling-prior));if($('#decompte-rg')&&!$('#decompte-rg').dataset.touched)$('#decompte-rg').value=suggestion.toFixed(2);const rg=Number($('#decompte-rg')?.value||0),revision=Number($('#decompte-revision')?.value||0),previous=Number($('#decompte-previous')?.value||0),advances=Number($('#decompte-advances')?.value||0),net1=ttc-rg+revision,net2=net1-previous,due=Math.max(0,net2-advances);$('#decompte-summary').innerHTML=[['Total travaux TTC',ttc],['− Retenue de garantie',-rg],['+ Révision des prix',revision],['Reste après RG et révision',net1],['− Dépenses imputées sur les exercices antérieurs',-previous],['Reste à payer sur l’exercice en cours',net2],['− Acomptes déjà délivrés',-advances],['MONTANT DE L’ACOMPTE À DÉLIVRER',due]].map(([label,val])=>`<div class="import-total"><span>${label}</span><strong>${pf(val)} DH</strong></div>`).join('');return{lines,ht,ttc,rg,revision,previous,advances,due}};
   msel.onchange=()=>{draw()};$('#decompte-rg').oninput=()=>{$('#decompte-rg').dataset.touched='1';calculate()};['decompte-revision','decompte-previous','decompte-advances'].forEach(id=>$('#'+id).oninput=calculate);draw();
   $('#cancel-market').onclick=()=>{$('#fm').innerHTML='';edit=null};
-  if($('#save-market'))$('#save-market').onclick=async()=>{try{const selected=Number(msel.value);if(!selected)throw new Error('Sélectionnez un marché');const c=calculate();await api(cur,'POST',{id:r.id,chantier:selected,date:$('#decompte-date').value,lignes:c.lines,depenses:c.ht,retenue:c.rg,revision:c.revision,depensesAnterieures:c.previous,acomptesDeduits:c.advances,montantHT:c.ht,tva:Math.round((c.ttc-c.ht)*100)/100,montantTTC:c.due,statut:$('#decompte-status')?.value||'Brouillon'});edit=null;await load(true);shell()}catch(x){$('#fe').textContent=x.message}};
+  if($('#save-market'))$('#save-market').onclick=async()=>{try{const selected=Number(msel.value);if(!selected)throw new Error('Sélectionnez un marché');const c=calculate();await api(cur,'POST',{id:r.id,chantier:selected,date:$('#decompte-date').value,lignes:c.lines,depenses:c.ht,retenue:c.rg,revision:c.revision,depensesAnterieures:c.previous,acomptesDeduits:c.advances,montantHT:c.ht,tva:Math.round((c.ttc-c.ht)*100)/100,montantTTC:c.due,statut:$('#decompte-status')?.value||'Brouillon'});edit=null;await load();shell()}catch(x){$('#fe').textContent=x.message}};
   bindMarketUnlock(r);
   return;
  }
@@ -953,8 +923,6 @@ function renderForm(r){edit=r;if(['cautions','situations','decomptesProvisoires'
    if(cur==='appelsOffres')b.lots=String(b.lots||'').split(',').map(x=>x.trim()).filter(Boolean);
    if(cur==='chantiers'){b.localites=String(b.localites||'').split(',').map(x=>x.trim()).filter(Boolean);const retention=b.tauxRG!==undefined&&b.tauxRG!==''?Number(b.tauxRG):Number(r.tauxRG??r.retenue??0);b.tauxRG=retention;b.retenue=retention;b.dateGarantieFin=b.dateGarantieFin||r.dateGarantieFin||r.garantieFin||'';b.garantieFin=b.dateGarantieFin;if(!r.id)b.acompte=0}
   const button=$('#ok');button.disabled=true;
-  try{await api(cur,'POST',b);edit=null;await load(true);shell()}catch(x){button.disabled=false;$('#fe').textContent=x.message}}}
+  try{await api(cur,'POST',b);edit=null;await load();shell()}catch(x){button.disabled=false;$('#fe').textContent=x.message}}}
 api('me').then(u=>{me=u;start()}).catch(loginView);
 </script></body></html>
-
-```
