@@ -1,0 +1,235 @@
+{
+ "seq": 19,
+ "clients": [],
+ "fournisseurs": [
+  {
+   "id": 7,
+   "nom": "OUBAK MULTI SERVICE",
+   "tel": "0600000000",
+   "ville": "AGADIR",
+   "ice": "000000000000000000"
+  }
+ ],
+ "articles": [
+  {
+   "id": 8,
+   "nom": "TAULE",
+   "type": "Matière",
+   "unite": "m",
+   "prix": 960,
+   "kgm": 8,
+   "stockMin": 0
+  },
+  {
+   "id": 11,
+   "nom": "tyau",
+   "type": "Produit fini",
+   "unite": "unité",
+   "prix": 16,
+   "kgm": 2,
+   "stockMin": 0
+  }
+ ],
+ "depots": [
+  {
+   "id": 1,
+   "nom": "Magasin Principale"
+  },
+  {
+   "id": 2,
+   "nom": "Atelier"
+  },
+  {
+   "id": 3,
+   "nom": "Produits finis"
+  }
+ ],
+ "users": [
+  {
+   "id": 4,
+   "login": "admin",
+   "nom": "Patron",
+   "role": "patron",
+   "pass": "3b1372d33403abbc:960d992d0c5640d2473b8999fd5bdb067eb3e1ec2faab99f7e44c125415e6fec"
+  },
+  {
+   "id": 5,
+   "login": "Magasin",
+   "nom": "Ali",
+   "role": "magasinier",
+   "pass": "b1526e446e88a038:e9fff6679f9b1a7a61adbb9b55f3b3c1cf62d6ee8728beee3dc8ae29ed7e62ea"
+  },
+  {
+   "id": 6,
+   "login": "vente",
+   "nom": "rkia",
+   "role": "comptable",
+   "pass": "538e619bbd1a2574:42ecce4032300bc3f2b4cff9f77e646f1effb14e29589a6068e2e92e7105e6c5"
+  }
+ ],
+ "documents": [
+  {
+   "id": 9,
+   "type": "bc",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BC-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 10,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "BR-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 12,
+   "type": "bf",
+   "date": "2026-12-16",
+   "art": 11,
+   "qte": 20,
+   "frais": 0,
+   "num": "BF-2026-0001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 15,
+   "type": "facture_f",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "FACTURE_F-2026-0001",
+   "statut": "brouillon",
+   "ref": "BR-2026-0001"
+  },
+  {
+   "id": 18,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BR-2026-0002",
+   "statut": "brouillon",
+   "ref": "BC-2026-0001"
+  }
+ ],
+ "nomenclatures": [
+  {
+   "id": 13,
+   "art": 11,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 2,
+     "pu": 0
+    }
+   ],
+   "frais": 8
+  }
+ ],
+ "chantiers": [],
+ "decomptes": [],
+ "paiements": [],
+ "stock": {
+  "8:1": 1.25
+ },
+ "parametres": {
+  "nom": "FORAGE ZOHOUR",
+  "tva": 20
+ },
+ "journal": [
+  {
+   "id": 14,
+   "date": "2026-12-16T22:46:28.170Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "stock"
+   ],
+   "note": "Validation avec mouvement de stock"
+  },
+  {
+   "id": 16,
+   "date": "2026-12-16T22:46:35.702Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "date": "2026-12-16T22:46:49.201Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut"
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "date": "2026-12-16T22:46:52.527Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,1165 @@
+{
+ "seq": 83,
+ "clients": [
+  {
+   "id": 36,
+   "nom": "DEMO — Commune d’Aït Melloul",
+   "tel": "0528000000",
+   "ville": "Aït Melloul",
+   "ice": "000000000000001"
+  }
+ ],
+ "fournisseurs": [
+  {
+   "id": 7,
+   "nom": "OUBAK MULTI SERVICE",
+   "tel": "0600000000",
+   "ville": "AGADIR",
+   "ice": "000000000000000000"
+  },
+  {
+   "id": 37,
+   "nom": "DEMO — Fournitures Hydrauliques",
+   "tel": "0528000001",
+   "ville": "Agadir",
+   "ice": "000000000000002"
+  }
+ ],
+ "articles": [
+  {
+   "id": 8,
+   "nom": "TAULE",
+   "type": "Matière",
+   "unite": "m",
+   "prix": 960,
+   "kgm": 8,
+   "stockMin": 0
+  },
+  {
+   "id": 11,
+   "nom": "tyau",
+   "type": "Produit fini",
+   "unite": "unité",
+   "prix": 16,
+   "kgm": 2,
+   "stockMin": 0
+  },
+  {
+   "id": 38,
+   "nom": "DEMO — Tube PVC Ø160 mm",
+   "type": "Matière première",
+   "unite": "ml",
+   "prix": 85,
+   "kgm": 0,
+   "stockMin": 20
+  },
+  {
+   "id": 39,
+   "nom": "DEMO — Trépan de forage Ø160",
+   "type": "Matière première",
+   "unite": "u",
+   "prix": 1200,
+   "kgm": 0,
+   "stockMin": 2
+  },
+  {
+   "id": 40,
+   "nom": "DEMO — Kit de forage assemblé",
+   "type": "Produit fini",
+   "unite": "u",
+   "prix": 1960,
+   "kgm": 0,
+   "stockMin": 1
+  }
+ ],
+ "depots": [
+  {
+   "id": 1,
+   "nom": "Magasin Principale"
+  },
+  {
+   "id": 2,
+   "nom": "Atelier"
+  },
+  {
+   "id": 3,
+   "nom": "Produits finis"
+  },
+  {
+   "id": 21,
+   "nom": "Chantier Marché test",
+   "chantier": 20
+  },
+  {
+   "id": 41,
+   "nom": "DEMO — Magasin de chantier"
+  },
+  {
+   "id": 42,
+   "nom": "DEMO — Atelier"
+  },
+  {
+   "id": 49,
+   "nom": "Chantier DEMO — Forage Aït Melloul",
+   "chantier": 48
+  }
+ ],
+ "users": [
+  {
+   "id": 4,
+   "login": "admin",
+   "nom": "Patron",
+   "role": "patron",
+   "pass": "3b1372d33403abbc:960d992d0c5640d2473b8999fd5bdb067eb3e1ec2faab99f7e44c125415e6fec"
+  },
+  {
+   "id": 5,
+   "login": "Magasin",
+   "nom": "Ali",
+   "role": "magasinier",
+   "pass": "b1526e446e88a038:e9fff6679f9b1a7a61adbb9b55f3b3c1cf62d6ee8728beee3dc8ae29ed7e62ea"
+  },
+  {
+   "id": 6,
+   "login": "vente",
+   "nom": "rkia",
+   "role": "comptable",
+   "pass": "538e619bbd1a2574:42ecce4032300bc3f2b4cff9f77e646f1effb14e29589a6068e2e92e7105e6c5"
+  }
+ ],
+ "documents": [
+  {
+   "id": 9,
+   "type": "bc",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BC-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 10,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "BR-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 12,
+   "type": "bf",
+   "date": "2026-12-16",
+   "art": 11,
+   "qte": 20,
+   "frais": 0,
+   "num": "BF-2026-0001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 15,
+   "type": "facture_f",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "FACTURE_F-2026-0001",
+   "statut": "brouillon",
+   "reference": "BR-2026-0001"
+  },
+  {
+   "id": 18,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BR-2026-0002",
+   "statut": "brouillon",
+   "reference": "BC-2026-0001"
+  },
+  {
+   "id": 67,
+   "type": "bc",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-BC-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 68,
+   "type": "br",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-BR-2026-001",
+   "statut": "brouillon",
+   "reference": "DEMO-BC-2026-001"
+  },
+  {
+   "id": 69,
+   "type": "facture_f",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-FF-2026-001",
+   "statut": "brouillon",
+   "reference": "DEMO-BR-2026-001",
+   "echeance": "2027-01-21",
+   "regle": 0
+  },
+  {
+   "id": 70,
+   "type": "devis",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-DEVIS-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 71,
+   "type": "bl",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-BL-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 72,
+   "type": "facture",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-FACT-2026-001",
+   "statut": "brouillon",
+   "echeance": "2027-01-21",
+   "regle": 0
+  },
+  {
+   "id": 73,
+   "type": "transfert",
+   "date": "2026-12-20",
+   "tiers": 0,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 10
+    },
+    {
+     "art": 39,
+     "qte": 2
+    }
+   ],
+   "num": "DEMO-TRANSFERT-2026-001",
+   "statut": "brouillon",
+   "depot2": 42
+  },
+  {
+   "id": 74,
+   "type": "bf",
+   "date": "2026-12-20",
+   "tiers": 0,
+   "depot": 41,
+   "lignes": [],
+   "num": "DEMO-FAB-2026-001",
+   "statut": "brouillon",
+   "art": 40,
+   "qte": 1,
+   "frais": 250
+  }
+ ],
+ "nomenclatures": [
+  {
+   "id": 13,
+   "art": 11,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 2,
+     "pu": 0
+    }
+   ],
+   "frais": 8
+  },
+  {
+   "id": 43,
+   "art": 40,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 6
+    },
+    {
+     "art": 39,
+     "qte": 1
+    }
+   ],
+   "frais": 250
+  }
+ ],
+ "chantiers": [
+  {
+   "id": 48,
+   "reference": "DEMO-M-2026-001",
+   "nom": "DEMO — Forage Aït Melloul",
+   "client": 36,
+   "montant": 60000,
+   "montantHT": 60000,
+   "tva": 20,
+   "montantTTC": 72000,
+   "retenue": 7,
+   "tauxRG": 7,
+   "plafondRG": 5040,
+   "acompte": 0,
+   "date": "2026-11-24",
+   "dateFin": "2027-04-21",
+   "adresse": "Aït Melloul, région Souss-Massa",
+   "statut": "En cours",
+   "numero": "DEMO-M-2026-001",
+   "objet": "Forage, tubage et équipement d’un puits — marché fictif",
+   "maitreOuvrage": "Commune DEMO d’Aït Melloul",
+   "ice": "000000000000001",
+   "adresseMaitreOuvrage": "Aït Melloul, région Souss-Massa",
+   "aoOrigine": 45,
+   "localites": [
+    "Aït Melloul",
+    "Agadir"
+   ],
+   "revisionPrix": "Oui",
+   "rc": "DEMO-RC-001",
+   "cnss": "DEMO-CNSS-001",
+   "compteBancaire": 44,
+   "dateGarantieFin": "2028-04-20",
+   "receptionProvisoire": "",
+   "receptionDefinitive": "",
+   "garantieFin": "2028-04-20"
+  }
+ ],
+ "decomptes": [
+  {
+   "id": 60,
+   "chantier": 48,
+   "numero": "DEMO-DEC-001",
+   "date": "2026-12-21",
+   "designation": "Travaux réalisés — situation DEMO n°1",
+   "mode": "Décompte provisoire",
+   "qte": 1,
+   "pu": 23250,
+   "tva": 20,
+   "statut": "Brouillon"
+  }
+ ],
+ "paiements": [
+  {
+   "id": 61,
+   "chantier": 48,
+   "date": "2026-12-22",
+   "montant": 10000,
+   "mode": "Virement",
+   "ref": "DEMO-REG-001",
+   "echeance": "2027-01-01",
+   "statut": "Reçu"
+  }
+ ],
+ "stock": {
+  "8:1": 1.25,
+  "38:41": 120,
+  "39:41": 10
+ },
+ "parametres": {
+  "nom": "FORAGE ZOHOUR",
+  "tva": 20,
+  "tauxCautionDefinitive": 3,
+  "seuilCautions": 1000000,
+  "delaiCautionHeures": 48,
+  "delaiRestitutionJours": 30,
+  "delaiEncaissementJours": 30
+ },
+ "journal": [
+  {
+   "id": 14,
+   "date": "2026-12-16T22:46:28.170Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "stock"
+   ],
+   "note": "Validation avec mouvement de stock"
+  },
+  {
+   "id": 16,
+   "date": "2026-12-16T22:46:35.702Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "date": "2026-12-16T22:46:49.201Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut"
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "date": "2026-12-16T22:46:52.527Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  },
+  {
+   "id": 76,
+   "date": "2026-12-22T10:16:34.992Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "modification",
+   "collection": "chantiers",
+   "recordId": 48,
+   "reference": "DEMO — Forage Aït Melloul",
+   "fields": [
+    "receptionProvisoire",
+    "receptionDefinitive",
+    "garantieFin"
+   ],
+   "note": ""
+  },
+  {
+   "id": 78,
+   "date": "2026-12-22T12:11:23.496Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "création",
+   "collection": "bordereauPrix",
+   "recordId": 77,
+   "reference": "#77",
+   "fields": [
+    "chantier",
+    "designation",
+    "unite",
+    "quantite",
+    "puHT",
+    "numero"
+   ],
+   "note": ""
+  },
+  {
+   "id": 80,
+   "date": "2026-12-22T12:12:49.542Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "création",
+   "collection": "situations",
+   "recordId": 79,
+   "reference": "#79",
+   "fields": [
+    "chantier",
+    "date",
+    "lignes",
+    "signatures",
+    "statut",
+    "numero"
+   ],
+   "note": ""
+  },
+  {
+   "id": 82,
+   "date": "2026-12-22T12:13:15.853Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "génération",
+   "collection": "attachements",
+   "recordId": 81,
+   "reference": "#81",
+   "fields": [
+    "document lié"
+   ],
+   "note": "Généré depuis SIT-002"
+  },
+  {
+   "id": 83,
+   "date": "2026-12-24T09:51:57.632Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "modification",
+   "collection": "chantiers",
+   "recordId": 48,
+   "reference": "DEMO — Forage Aït Melloul",
+   "fields": [
+    "garantieFin"
+   ],
+   "note": ""
+  }
+ ],
+ "avenants": [
+  {
+   "id": 75,
+   "chantier": 48,
+   "date": "2026-12-20",
+   "numero": "DEMO-AV-001",
+   "motif": "Avenant de démonstration sans incidence financière",
+   "montant": 0,
+   "dateFin": "2027-04-21",
+   "statut": "Actif"
+  }
+ ],
+ "couts": [
+  {
+   "id": 62,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "categorie": "Matériaux",
+   "designation": "Approvisionnement DEMO — consommables de forage",
+   "montant": 3500,
+   "reference": "DEMO-COUT-001"
+  }
+ ],
+ "phases": [
+  {
+   "id": 63,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "nom": "Forage du puits",
+   "quantite": 80,
+   "qtePrevue": 200,
+   "statut": "En cours"
+  },
+  {
+   "id": 64,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "nom": "Pose du tubage",
+   "quantite": 60,
+   "qtePrevue": 160,
+   "statut": "En cours"
+  }
+ ],
+ "echeanciers": [
+  {
+   "id": 65,
+   "chantier": 48,
+   "date": "2027-01-21",
+   "designation": "Fin prévisionnelle des travaux DEMO",
+   "montant": 72000,
+   "statut": "Prévu"
+  }
+ ],
+ "importations": [
+  {
+   "id": 66,
+   "reference": "IMP-DEMO-2026-001",
+   "fournisseur": 37,
+   "incoterm": "FOB",
+   "devise": "USD",
+   "etd": "2026-12-10",
+   "eta": "2026-12-30",
+   "conteneurs": "DEMO-CONT-001",
+   "bl": "DEMO-BL-001",
+   "depot": 41,
+   "paiements": [
+    {
+     "montant": 1000,
+     "taux": 10.1,
+     "frais": 0,
+     "date": "2026-12-07",
+     "reference": "DEMO-SWIFT-001"
+    }
+   ],
+   "fret": {
+    "montant": 200,
+    "devise": "USD",
+    "taux": 10.1,
+    "prestataire": "Transport DEMO"
+   },
+   "transport": {
+    "montant": 1500,
+    "transporteur": "Transport local DEMO",
+    "matricule": "DEMO-TR-001",
+    "bonLivraison": "DEMO-BLIV-001",
+    "dateArrivee": "2026-12-30"
+   },
+   "douane": {
+    "di": 500,
+    "tpi": 50,
+    "tva": 2020,
+    "dum": "DEMO-DUM-001",
+    "origine": "DEMO — origine fictive",
+    "quittance": "DEMO-QUIT-001"
+   },
+   "transitaire": {
+    "honoraires": 250,
+    "magasinage": 100,
+    "surestaries": 0,
+    "visite": 80,
+    "autres": 0,
+    "reference": "DEMO-TRANS-001"
+   },
+   "articles": [
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 500,
+     "reference": "DEMO-ART-001"
+    }
+   ],
+   "pieces": {
+    "proforma": "DEMO-PRO-001",
+    "swift": "DEMO-SWIFT-001",
+    "fret": "DEMO-FRET-001",
+    "packing": "DEMO-PACK-001",
+    "transport": "DEMO-TRANS-001",
+    "douane": "DEMO-DUM-001",
+    "transitaire": "DEMO-TRANS-001"
+   },
+   "statut": "Brouillon",
+   "totalFobMad": 10100,
+   "fraisApproche": 4500,
+   "coutGlobal": 14600,
+   "tauxMoyen": 10.1,
+   "coefficient": 1.4455445544554455
+  }
+ ],
+ "appelsOffres": [
+  {
+   "id": 45,
+   "reference": "DEMO-AO-2026-048",
+   "type": "AOO",
+   "objet": "Forage et équipement d’un puits de démonstration",
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "estimationTTC": 78000,
+   "cautionProvisoireMontant": 1000,
+   "dateLimite": "2026-11-12T10:00",
+   "lieuExecution": "Aït Melloul, région Souss-Massa",
+   "lots": [
+    "Lot 1 — Forage et équipement"
+   ],
+   "statut": "Gagné",
+   "groupement": false,
+   "notes": "Donnée fictive de démonstration.",
+   "dateJugement": "2026-11-20"
+  },
+  {
+   "id": 46,
+   "reference": "DEMO-AO-2026-049",
+   "type": "AOO",
+   "objet": "Réalisation d’un forage — scénario de caution en attente",
+   "acheteurPublic": "Commune DEMO de Tikiouine",
+   "estimationTTC": 95000,
+   "cautionProvisoireMontant": 850,
+   "dateLimite": "2026-12-25T15:00",
+   "lieuExecution": "Tikiouine, région Souss-Massa",
+   "lots": [
+    "Lot unique — Forage"
+   ],
+   "statut": "Déposé",
+   "groupement": false,
+   "notes": "DEMO — scénario d’alerte : caution demandée à la banque, réception à suivre."
+  },
+  {
+   "id": 47,
+   "reference": "DEMO-AO-2026-050",
+   "type": "AO",
+   "objet": "Réhabilitation d’un point d’eau — scénario de rappel",
+   "acheteurPublic": "Commune DEMO de Drarga",
+   "estimationTTC": 64000,
+   "cautionProvisoireMontant": 700,
+   "dateLimite": "2026-12-26T10:00",
+   "lieuExecution": "Drarga, région Souss-Massa",
+   "lots": [
+    "Lot 1 — Réhabilitation"
+   ],
+   "statut": "En préparation",
+   "groupement": false,
+   "notes": "DEMO — scénario d’alerte : vérifier la demande de caution avant dépôt."
+  }
+ ],
+ "comptesBancaires": [
+  {
+   "id": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "rib": "123456789012345678901234",
+   "intitule": "Compte DEMO FORAGE ZOHOUR"
+  }
+ ],
+ "cautions": [
+  {
+   "id": 50,
+   "type": "provisoire",
+   "reference": "DEMO-CAU-PROV-2026-001",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 1000,
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "lienType": "AppelOffres",
+   "lienId": 45,
+   "lot": "Lot 1 — Forage et équipement",
+   "intitule": "Caution provisoire — AO attribué",
+   "groupement": false,
+   "statut": "Restituée",
+   "dateDemande": "2026-10-23",
+   "dateValidation": "2026-10-24",
+   "dateRestitution": "2026-11-27",
+   "dateJugement": "2026-11-20",
+   "pdf": ""
+  },
+  {
+   "id": 51,
+   "type": "définitive",
+   "reference": "DEMO-CAU-DEF-2026-001",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 2160,
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "lienType": "Marché",
+   "lienId": 48,
+   "lot": "Lot 1 — Forage et équipement",
+   "intitule": "Caution définitive — marché DEMO",
+   "groupement": false,
+   "statut": "Non restituée",
+   "dateDemande": "2026-11-24",
+   "dateValidation": "2026-11-26",
+   "dateRestitution": "",
+   "dateJugement": "",
+   "pdf": ""
+  },
+  {
+   "id": 52,
+   "type": "provisoire",
+   "reference": "DEMO-CAU-PROV-2026-002",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 850,
+   "acheteurPublic": "Commune DEMO de Tikiouine",
+   "lienType": "AppelOffres",
+   "lienId": 46,
+   "lot": "Lot unique — Forage",
+   "intitule": "Caution provisoire — demande en attente de confirmation",
+   "groupement": false,
+   "statut": "Demandée",
+   "dateDemande": "2026-12-18",
+   "dateValidation": "",
+   "dateRestitution": "",
+   "dateJugement": "",
+   "pdf": ""
+  }
+ ],
+ "bordereauPrix": [
+  {
+   "id": 53,
+   "chantier": 48,
+   "numero": "1",
+   "designation": "Forage du puits",
+   "unite": "ml",
+   "quantite": 200,
+   "puHT": 150
+  },
+  {
+   "id": 54,
+   "chantier": 48,
+   "numero": "2",
+   "designation": "Fourniture et pose du tubage PVC Ø160",
+   "unite": "ml",
+   "quantite": 160,
+   "puHT": 187.5
+  },
+  {
+   "id": 77,
+   "chantier": 48,
+   "designation": "sable",
+   "unite": "Kg",
+   "quantite": 10000,
+   "puHT": 2.5,
+   "numero": "3"
+  }
+ ],
+ "situations": [
+  {
+   "id": 55,
+   "chantier": 48,
+   "numero": "DEMO-SIT-001",
+   "date": "2026-12-19",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "localites": {
+      "Aït Melloul": 55,
+      "Agadir": 25
+     }
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "localites": {
+      "Aït Melloul": 40,
+      "Agadir": 20
+     }
+    }
+   ],
+   "signatures": {
+    "entreprise": {
+     "nom": "Responsable DEMO — Entreprise",
+     "date": "2026-12-19"
+    },
+    "bet": {
+     "nom": "BET DEMO — Contrôle",
+     "date": "2026-12-19"
+    },
+    "maitreOuvrage": {
+     "nom": "Commune DEMO — Maître d’ouvrage",
+     "date": "2026-12-19"
+    }
+   },
+   "statut": "Brouillon"
+  },
+  {
+   "id": 79,
+   "chantier": 48,
+   "date": "2026-12-22",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 300,
+     "localites": {
+      "Ait Baha": 300
+     },
+     "total": 300,
+     "totalLocalites": 300
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 100,
+     "localites": {
+      "Ait Baha": 100
+     },
+     "total": 100,
+     "totalLocalites": 100
+    },
+    {
+     "numero": "3",
+     "designation": "sable",
+     "unite": "Kg",
+     "quantite": 200,
+     "localites": {
+      "Ait Baha": 200
+     },
+     "total": 200,
+     "totalLocalites": 200
+    }
+   ],
+   "signatures": {
+    "entreprise": {
+     "nom": "Forage Zohor",
+     "date": "2026-12-21"
+    },
+    "bet": {
+     "nom": "Soufian",
+     "date": "2026-12-22"
+    },
+    "maitreOuvrage": {
+     "nom": "Abdessamad",
+     "date": "2026-12-22"
+    }
+   },
+   "statut": "Brouillon",
+   "numero": "SIT-002"
+  }
+ ],
+ "attachements": [
+  {
+   "id": 56,
+   "chantier": 48,
+   "numero": "DEMO-ATT-001",
+   "situation": 55,
+   "date": "2026-12-20",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "localites": {
+      "Aït Melloul": 55,
+      "Agadir": 25
+     }
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "localites": {
+      "Aït Melloul": 40,
+      "Agadir": 20
+     }
+    }
+   ],
+   "statut": "Brouillon"
+  },
+  {
+   "id": 81,
+   "chantier": 48,
+   "numero": "ATT-002",
+   "situation": 79,
+   "date": "2026-12-22",
+   "statut": "Brouillon",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 300,
+     "localites": {
+      "Ait Baha": 300
+     },
+     "total": 300,
+     "totalLocalites": 300
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 100,
+     "localites": {
+      "Ait Baha": 100
+     },
+     "total": 100,
+     "totalLocalites": 100
+    },
+    {
+     "numero": "3",
+     "designation": "sable",
+     "unite": "Kg",
+     "quantite": 200,
+     "localites": {
+      "Ait Baha": 200
+     },
+     "total": 200,
+     "totalLocalites": 200
+    }
+   ]
+  }
+ ],
+ "facturesMarche": [
+  {
+   "id": 57,
+   "chantier": 48,
+   "numero": "DEMO-FAC-001",
+   "date": "2026-12-20",
+   "ville": "Agadir",
+   "client": "Commune DEMO d’Aït Melloul",
+   "ice": "000000000000001",
+   "objet": "Travaux de forage et tubage — situation DEMO n°1",
+   "attachement": 56,
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "puHT": 150,
+     "montantHT": 12000
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "puHT": 187.5,
+     "montantHT": 11250
+    }
+   ],
+   "montantHT": 23250,
+   "tva": 4650,
+   "tauxTVA": 20,
+   "montantTTC": 27900,
+   "statut": "Brouillon"
+  }
+ ],
+ "decomptesProvisoires": [
+  {
+   "id": 58,
+   "chantier": 48,
+   "numero": "DEMO-DCP-001",
+   "date": "2026-12-21",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "quantitePartielle": 80,
+     "quantiteCumul": 80,
+     "puHT": 150,
+     "montantHT": 12000
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "quantitePartielle": 60,
+     "quantiteCumul": 60,
+     "puHT": 187.5,
+     "montantHT": 11250
+    }
+   ],
+   "depenses": 23250,
+   "retenue": 2790,
+   "revision": 250,
+   "acomptesDeduits": 1000,
+   "montantHT": 23250,
+   "tva": 4650,
+   "montantTTC": 24360,
+   "statut": "Brouillon"
+  }
+ ],
+ "encaissements": [
+  {
+   "id": 59,
+   "chantier": 48,
+   "numero": "DEMO-ENC-001",
+   "date": "2026-12-22",
+   "montant": 10000,
+   "mode": "Virement",
+   "decompte": "DEMO-DCP-001",
+   "reference": "DEMO-REG-001",
+   "statut": "Encaissé"
+  }
+ ]
+}

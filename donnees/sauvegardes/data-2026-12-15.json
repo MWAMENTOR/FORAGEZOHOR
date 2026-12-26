@@ -1,0 +1,104 @@
+{
+ "seq": 10,
+ "clients": [],
+ "fournisseurs": [
+  {
+   "id": 7,
+   "nom": "OUBAK MULTI SERVICE",
+   "tel": "0600000000",
+   "ville": "AGADIR",
+   "ice": "000000000000000000"
+  }
+ ],
+ "articles": [
+  {
+   "id": 8,
+   "nom": "TAULE",
+   "type": "Matière",
+   "unite": "m",
+   "prix": 8,
+   "kgm": 8
+  }
+ ],
+ "depots": [
+  {
+   "id": 1,
+   "nom": "Magasin Principale"
+  },
+  {
+   "id": 2,
+   "nom": "Atelier"
+  },
+  {
+   "id": 3,
+   "nom": "Produits finis"
+  }
+ ],
+ "users": [
+  {
+   "id": 4,
+   "login": "admin",
+   "nom": "Patron",
+   "role": "patron",
+   "pass": "3b1372d33403abbc:960d992d0c5640d2473b8999fd5bdb067eb3e1ec2faab99f7e44c125415e6fec"
+  },
+  {
+   "id": 5,
+   "login": "Magasin",
+   "nom": "Ali",
+   "role": "magasinier",
+   "pass": "b1526e446e88a038:e9fff6679f9b1a7a61adbb9b55f3b3c1cf62d6ee8728beee3dc8ae29ed7e62ea"
+  },
+  {
+   "id": 6,
+   "login": "vente",
+   "nom": "rkia",
+   "role": "comptable",
+   "pass": "538e619bbd1a2574:42ecce4032300bc3f2b4cff9f77e646f1effb14e29589a6068e2e92e7105e6c5"
+  }
+ ],
+ "documents": [
+  {
+   "id": 9,
+   "type": "bc",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BC-2026-0001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 10,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "BR-2026-0001",
+   "statut": "brouillon"
+  }
+ ],
+ "nomenclatures": [],
+ "chantiers": [],
+ "decomptes": [],
+ "paiements": [],
+ "stock": {},
+ "parametres": {
+  "nom": "FORAGE ZOHOUR",
+  "tva": 20
+ }
+}

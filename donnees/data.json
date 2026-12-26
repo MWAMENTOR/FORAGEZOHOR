@@ -1,0 +1,3928 @@
+{
+ "seq": 342,
+ "clients": [
+  {
+   "id": 36,
+   "nom": "DEMO — Commune d’Aït Melloul",
+   "tel": "0528000000",
+   "ville": "Aït Melloul",
+   "ice": "000000000000001"
+  }
+ ],
+ "fournisseurs": [
+  {
+   "id": 7,
+   "nom": "OUBAK MULTI SERVICE",
+   "tel": "0600000000",
+   "ville": "AGADIR",
+   "ice": "000000000000000000"
+  },
+  {
+   "id": 37,
+   "nom": "DEMO — Fournitures Hydrauliques",
+   "tel": "0528000001",
+   "ville": "Agadir",
+   "ice": "000000000000002"
+  }
+ ],
+ "articles": [
+  {
+   "id": 8,
+   "nom": "TAULE",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 960,
+   "kgm": 8,
+   "stockMin": 0
+  },
+  {
+   "id": 11,
+   "nom": "tyau",
+   "type": "Composé",
+   "unite": "unité",
+   "prix": 16,
+   "kgm": 2,
+   "stockMin": 0
+  },
+  {
+   "id": 38,
+   "nom": "DEMO — Tube PVC Ø160 mm",
+   "type": "Composant",
+   "unite": "ml",
+   "prix": 85,
+   "kgm": 0,
+   "stockMin": 20
+  },
+  {
+   "id": 39,
+   "nom": "DEMO — Trépan de forage Ø160",
+   "type": "Composant",
+   "unite": "u",
+   "prix": 1200,
+   "kgm": 0,
+   "stockMin": 2
+  },
+  {
+   "id": 40,
+   "nom": "DEMO — Kit de forage assemblé",
+   "type": "Composé",
+   "unite": "u",
+   "prix": 1960,
+   "kgm": 0,
+   "stockMin": 1
+  },
+  {
+   "id": 84,
+   "nom": "Bentonite High Yield CWF",
+   "famille": "Bentonite",
+   "type": "Composant",
+   "unite": "kg",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 85,
+   "nom": "Bentonite API",
+   "famille": "Bentonite",
+   "type": "Composant",
+   "unite": "kg",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 86,
+   "nom": "Marteau DHD 4\" (HAM-001)",
+   "famille": "Marteaux",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 87,
+   "nom": "Marteau DHD 10\" (HAM-002)",
+   "famille": "Marteaux",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 88,
+   "nom": "Marteau DHD 8\" (HAM-003)",
+   "famille": "Marteaux",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 89,
+   "nom": "Marteau DHD 6\" (HAM-004)",
+   "famille": "Marteaux",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 90,
+   "nom": "Baguette 3,15",
+   "famille": "Baguette",
+   "type": "Composant",
+   "unite": "kg",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 91,
+   "nom": "Baguette 2,5",
+   "famille": "Baguette",
+   "type": "Composant",
+   "unite": "kg",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 92,
+   "nom": "Baguette 4",
+   "famille": "Baguette",
+   "type": "Composant",
+   "unite": "kg",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 93,
+   "nom": "SUB 3\"1/2 FEMELLE/FEMELLE",
+   "famille": "Réductions",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 94,
+   "nom": "SUB 3\"1/2 MALE/FEMELLE",
+   "famille": "Réductions",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 95,
+   "nom": "SUB API 3\"1/2 REG MALE API 4\"1/3 REG FEMELLE",
+   "famille": "Réductions",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 96,
+   "nom": "SUB 3\"1/2 MALE/MALE",
+   "famille": "Réductions",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 97,
+   "nom": "SUB API 3\"1/2 REG FEMELLE API 3\"1/2 REG FEMELLE",
+   "famille": "Réductions",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 98,
+   "nom": "H05VV-F 3x0.75 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 99,
+   "nom": "H05VV-F 3x1 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 100,
+   "nom": "H05VV-F 3x2.5 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 101,
+   "nom": "H05VV-F 3x6 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 102,
+   "nom": "H07VV-F 3x16 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 103,
+   "nom": "H07VV-F 3x25 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 104,
+   "nom": "H07VV-F 3x35 BLACK CABLE",
+   "famille": "Câbles RVK",
+   "type": "Composant",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 105,
+   "nom": "Tai 4\"1/2 DHD340 (115 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 106,
+   "nom": "Tai 6\" DHD360 (152 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 107,
+   "nom": "Tai 6\"1/4 DHD360 (160 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 108,
+   "nom": "Tai 6\"1/2 DHD360 (165 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 109,
+   "nom": "Tai 6\"1/2 SD6 (165 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 110,
+   "nom": "Tai 6\"3/4 DHD360 (171 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 111,
+   "nom": "Tai 7\"3/4 DHD360 (196 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 112,
+   "nom": "Tai 8\" DHD360 (203 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 113,
+   "nom": "Tai 8\" DHD380 (203 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 114,
+   "nom": "Tai 8\"1/2 DHD360 (216 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 115,
+   "nom": "Tai 8\"1/2 DHD380 (216 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 116,
+   "nom": "Tai 8\"1/2 SD8 (216 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 117,
+   "nom": "Tai 8\"3/4 DHD380 (222 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 118,
+   "nom": "Tai 8\"7/8 DHD360 (225 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 119,
+   "nom": "Tai 9\"1/4 DHD380 (235 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 120,
+   "nom": "Tai 10\"1/2 DHD380 (267 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 121,
+   "nom": "Tai 11\"1/2 DHD380 (292 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 122,
+   "nom": "Tai 12\" DHD380 (305 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 123,
+   "nom": "Tai 12\"1/4 SD8 (311 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 124,
+   "nom": "Tai 12\"1/4 SD10 (311 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 125,
+   "nom": "Tai 12\"1/4 DHD380 (311 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 126,
+   "nom": "Tai 12\"1/2 SD10 (318 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 127,
+   "nom": "Tai 12\"1/2 DHD380 (318 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 128,
+   "nom": "Tai 14\" SD10 (356 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 129,
+   "nom": "Tai 15\" SD10 (381 mm)",
+   "famille": "Taillants DTH",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 130,
+   "nom": "Tricone 13\" 3/4 DHA517GKT",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 131,
+   "nom": "Tricone 14\" 3/4 SGA515GXT",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 132,
+   "nom": "Tricone 14\" 3/4 SGA535GXTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 133,
+   "nom": "Tricone 15\" SGA535GKTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 134,
+   "nom": "Tricone 15\" SGA515GTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 135,
+   "nom": "Tricone 15\" 1/2 SGA515GXTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 136,
+   "nom": "Tricone 15\" 1/2 SGA535GXTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 137,
+   "nom": "Tricone 17\" SGA535GTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 138,
+   "nom": "Tricone 17\" 1/2 SGA535XTC",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 139,
+   "nom": "Tricone 3\" 1/2 631",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 140,
+   "nom": "Tricone 7\" 1/2 FA537G",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 141,
+   "nom": "Tricone 8\" 1/2 IADC217G",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 142,
+   "nom": "Tricone 8\" 1/2 DHV537GKT",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 143,
+   "nom": "Tricone 9\" 7/8 IADC115G",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 144,
+   "nom": "Tricone 9\" 7/8 DHA537GX",
+   "famille": "Tricônes",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 145,
+   "nom": "TOLLE NOIR 628*1500*3",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 146,
+   "nom": "TOLLE NOIR 628*1500*3,2",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 147,
+   "nom": "TOLLE NOIR 628*1500*3,4",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 148,
+   "nom": "TOLLE NOIR 628*1500*3,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 149,
+   "nom": "TOLLE NOIR 740*1500*4,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 150,
+   "nom": "TOLLE NOIR 740*1505*4,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 151,
+   "nom": "TOLLE NOIR 750*1500*4,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 152,
+   "nom": "TOLLE NOIR 750*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 153,
+   "nom": "TOLLE NOIR 750*1500*4,9",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 154,
+   "nom": "TOLLE NOIR 750*1500*5,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 155,
+   "nom": "TOLLE NOIR 750*1500*6",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 156,
+   "nom": "TOLLE NOIR 750*1500*8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 157,
+   "nom": "TOLLE NOIR 850*1500*2,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 158,
+   "nom": "TOLLE NOIR 850*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 159,
+   "nom": "TOLLE NOIR 880*1500*3,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 160,
+   "nom": "TOLLE NOIR 930*1500*4,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 161,
+   "nom": "TOLLE NOIR 930*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 162,
+   "nom": "TOLLE NOIR 930*1500*4,9",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 163,
+   "nom": "TOLLE NOIR 930*1500*5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 164,
+   "nom": "TOLLE NOIR 930*1500*5,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 165,
+   "nom": "TOLLE NOIR 930*1500*6",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 166,
+   "nom": "TOLLE NOIR 942*1500*5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 167,
+   "nom": "TOLLE NOIR 1000*1500*8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 168,
+   "nom": "TOLLE NOIR 1004*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 169,
+   "nom": "TOLLE NOIR 1080*1495*8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 170,
+   "nom": "TOLLE NOIR 1080*1500*4,5",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 171,
+   "nom": "TOLLE NOIR 1080*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 172,
+   "nom": "TOLLE NOIR 1080*1500*6",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 173,
+   "nom": "TOLLE NOIR 1080*1500*8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 174,
+   "nom": "TOLLE NOIR 1250*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 175,
+   "nom": "TOLLE NOIR 1250*1500*5,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 176,
+   "nom": "TOLLE NOIR 1250*1500*6",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 177,
+   "nom": "TOLLE NOIR 1256*1500*4,8",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 178,
+   "nom": "TOLE 1568 EP 6",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 179,
+   "nom": "TOLLE NIVRESKO",
+   "famille": "Tôles",
+   "type": "Composant",
+   "unite": "unité",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 181,
+   "nom": "TUBE TRS 160 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 160 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 182,
+   "nom": "TUBE TRS 160 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 160 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 183,
+   "nom": "TUBE TRS 170 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 170 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 184,
+   "nom": "TUBE TRS 170 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 170 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 185,
+   "nom": "TUBE TRS 180 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 180 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 186,
+   "nom": "TUBE TRS 180 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 180 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 187,
+   "nom": "TUBE TRS 190 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 190 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 188,
+   "nom": "TUBE TRS 190 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 190 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 189,
+   "nom": "TUBE TRS 200 EP 2,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 190,
+   "nom": "TUBE TRS 200 EP 2,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 191,
+   "nom": "TUBE TRS 200 EP 3 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 192,
+   "nom": "TUBE TRS 200 EP 3 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 193,
+   "nom": "TUBE TRS 200 EP 3,3 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 194,
+   "nom": "TUBE TRS 200 EP 3,3 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 195,
+   "nom": "TUBE TRS 200 EP 3,4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 196,
+   "nom": "TUBE TRS 200 EP 3,4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 197,
+   "nom": "TUBE TRS 200 EP 3,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 198,
+   "nom": "TUBE TRS 200 EP 3,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 199,
+   "nom": "TUBE TRS 200 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 200,
+   "nom": "TUBE TRS 200 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 201,
+   "nom": "TUBE TRS 200 EP 5,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 202,
+   "nom": "TUBE TRS 200 EP 5,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 203,
+   "nom": "TUBE TRS 200 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 204,
+   "nom": "TUBE TRS 200 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 200 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 205,
+   "nom": "TUBE TRS 220 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 220 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 206,
+   "nom": "TUBE TRS 220 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 220 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 207,
+   "nom": "TUBE TRS 223 EP 2,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 223 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 208,
+   "nom": "TUBE TRS 223 EP 2,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 223 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 209,
+   "nom": "TUBE TRS 240 EP 2,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 210,
+   "nom": "TUBE TRS 240 EP 2,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 211,
+   "nom": "TUBE TRS 240 EP 3,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 212,
+   "nom": "TUBE TRS 240 EP 3,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 213,
+   "nom": "TUBE TRS 240 EP 3,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 214,
+   "nom": "TUBE TRS 240 EP 3,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 215,
+   "nom": "TUBE TRS 240 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 216,
+   "nom": "TUBE TRS 240 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 217,
+   "nom": "TUBE TRS 240 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 218,
+   "nom": "TUBE TRS 240 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 219,
+   "nom": "TUBE TRS 240 EP 4,9 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 220,
+   "nom": "TUBE TRS 240 EP 4,9 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 221,
+   "nom": "TUBE TRS 240 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 222,
+   "nom": "TUBE TRS 240 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 240 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 223,
+   "nom": "TUBE TRS 244 EP 3,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 224,
+   "nom": "TUBE TRS 244 EP 3,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 225,
+   "nom": "TUBE TRS 244 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 226,
+   "nom": "TUBE TRS 244 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 227,
+   "nom": "TUBE TRS 244 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 228,
+   "nom": "TUBE TRS 244 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 229,
+   "nom": "TUBE TRS 244 EP 5,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 230,
+   "nom": "TUBE TRS 244 EP 5,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 231,
+   "nom": "TUBE TRS 244 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 232,
+   "nom": "TUBE TRS 244 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 244 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 233,
+   "nom": "TUBE TRS 250 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 250 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 234,
+   "nom": "TUBE TRS 250 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 250 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 235,
+   "nom": "TUBE TRS 250 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 250 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 236,
+   "nom": "TUBE TRS 250 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 250 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 237,
+   "nom": "TUBE TRS 270 EP 2,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 238,
+   "nom": "TUBE TRS 270 EP 2,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 2,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 239,
+   "nom": "TUBE TRS 270 EP 3 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 240,
+   "nom": "TUBE TRS 270 EP 3 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 241,
+   "nom": "TUBE TRS 270 EP 3,4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 242,
+   "nom": "TUBE TRS 270 EP 3,4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 243,
+   "nom": "TUBE TRS 270 EP 3,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 244,
+   "nom": "TUBE TRS 270 EP 3,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 245,
+   "nom": "TUBE TRS 270 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 246,
+   "nom": "TUBE TRS 270 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 247,
+   "nom": "TUBE TRS 270 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 248,
+   "nom": "TUBE TRS 270 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 249,
+   "nom": "TUBE TRS 270 EP 5,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 5,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 250,
+   "nom": "TUBE TRS 270 EP 5,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 5,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 251,
+   "nom": "TUBE TRS 270 EP 5,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 252,
+   "nom": "TUBE TRS 270 EP 5,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 253,
+   "nom": "TUBE TRS 270 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 254,
+   "nom": "TUBE TRS 270 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 270 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 255,
+   "nom": "TUBE TRS 280 EP 3,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 280 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 256,
+   "nom": "TUBE TRS 280 EP 3,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 280 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 257,
+   "nom": "TUBE TRS 280 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 280 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 258,
+   "nom": "TUBE TRS 280 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 280 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 259,
+   "nom": "TUBE TRS 300 EP 2,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 2,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 260,
+   "nom": "TUBE TRS 300 EP 2,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 2,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 261,
+   "nom": "TUBE TRS 300 EP 3 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 262,
+   "nom": "TUBE TRS 300 EP 3 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 263,
+   "nom": "TUBE TRS 300 EP 3,4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 264,
+   "nom": "TUBE TRS 300 EP 3,4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 265,
+   "nom": "TUBE TRS 300 EP 3,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 266,
+   "nom": "TUBE TRS 300 EP 3,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 267,
+   "nom": "TUBE TRS 300 EP 3,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 268,
+   "nom": "TUBE TRS 300 EP 3,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 269,
+   "nom": "TUBE TRS 300 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 270,
+   "nom": "TUBE TRS 300 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 271,
+   "nom": "TUBE TRS 300 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 272,
+   "nom": "TUBE TRS 300 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 273,
+   "nom": "TUBE TRS 300 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 274,
+   "nom": "TUBE TRS 300 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 275,
+   "nom": "TUBE TRS 300 EP 4,9 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 276,
+   "nom": "TUBE TRS 300 EP 4,9 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 277,
+   "nom": "TUBE TRS 300 EP 5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 278,
+   "nom": "TUBE TRS 300 EP 5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 279,
+   "nom": "TUBE TRS 300 EP 5,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 280,
+   "nom": "TUBE TRS 300 EP 5,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 5,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 281,
+   "nom": "TUBE TRS 300 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 282,
+   "nom": "TUBE TRS 300 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 283,
+   "nom": "TUBE TRS 300 EP 8,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 8,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 284,
+   "nom": "TUBE TRS 300 EP 8,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 300 EP 8,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 285,
+   "nom": "TUBE TRS 320 EP 3,4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 286,
+   "nom": "TUBE TRS 320 EP 3,4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 3,4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 287,
+   "nom": "TUBE TRS 320 EP 4 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 288,
+   "nom": "TUBE TRS 320 EP 4 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 289,
+   "nom": "TUBE TRS 320 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 290,
+   "nom": "TUBE TRS 320 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 291,
+   "nom": "TUBE TRS 320 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 292,
+   "nom": "TUBE TRS 320 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 293,
+   "nom": "TUBE TRS 320 EP 8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 294,
+   "nom": "TUBE TRS 320 EP 8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 320 EP 8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 295,
+   "nom": "TUBE TRS 330 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 330 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 296,
+   "nom": "TUBE TRS 330 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 330 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 297,
+   "nom": "TUBE TRS 344 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 344 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 298,
+   "nom": "TUBE TRS 344 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 344 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 299,
+   "nom": "TUBE TRS 344 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 344 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 300,
+   "nom": "TUBE TRS 344 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 344 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 301,
+   "nom": "TUBE TRS 350 EP 3,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 302,
+   "nom": "TUBE TRS 350 EP 3,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 3,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 303,
+   "nom": "TUBE TRS 350 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 304,
+   "nom": "TUBE TRS 350 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 305,
+   "nom": "TUBE TRS 350 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 306,
+   "nom": "TUBE TRS 350 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 307,
+   "nom": "TUBE TRS 350 EP 4,9 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 308,
+   "nom": "TUBE TRS 350 EP 4,9 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 4,9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 309,
+   "nom": "TUBE TRS 350 EP 5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 310,
+   "nom": "TUBE TRS 350 EP 5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 311,
+   "nom": "TUBE TRS 350 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 312,
+   "nom": "TUBE TRS 350 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 313,
+   "nom": "TUBE TRS 350 EP 7 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 7",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 314,
+   "nom": "TUBE TRS 350 EP 7 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 7",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 315,
+   "nom": "TUBE TRS 350 EP 8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 316,
+   "nom": "TUBE TRS 350 EP 8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 317,
+   "nom": "TUBE TRS 350 EP 8,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 8,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 318,
+   "nom": "TUBE TRS 350 EP 8,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 8,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 319,
+   "nom": "TUBE TRS 350 EP 9 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 320,
+   "nom": "TUBE TRS 350 EP 9 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 350 EP 9",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 321,
+   "nom": "TUBE TRS 400 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 322,
+   "nom": "TUBE TRS 400 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 323,
+   "nom": "TUBE TRS 400 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 324,
+   "nom": "TUBE TRS 400 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 325,
+   "nom": "TUBE TRS 400 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 326,
+   "nom": "TUBE TRS 400 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 400 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 327,
+   "nom": "TUBE TRS 450 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 450 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 328,
+   "nom": "TUBE TRS 450 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 450 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 329,
+   "nom": "TUBE TRS 500 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 330,
+   "nom": "TUBE TRS 500 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 331,
+   "nom": "TUBE TRS 500 EP 4,8 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 332,
+   "nom": "TUBE TRS 500 EP 4,8 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 4,8",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 333,
+   "nom": "TUBE TRS 500 EP 6 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 334,
+   "nom": "TUBE TRS 500 EP 6 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 500 EP 6",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 335,
+   "nom": "TUBE TRS 600 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 600 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 336,
+   "nom": "TUBE TRS 600 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 600 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 337,
+   "nom": "TUBE TRS 1000 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 1000 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 338,
+   "nom": "TUBE TRS 1000 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 1000 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 339,
+   "nom": "TUBE TRS 1200 EP 4,5 PLEIN",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 1200 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  },
+  {
+   "id": 340,
+   "nom": "TUBE TRS 1200 EP 4,5 CREPINE",
+   "famille": "Tubes TRS",
+   "format": "TUBE TRS 1200 EP 4,5",
+   "type": "Composé",
+   "unite": "m",
+   "prix": 0,
+   "kgm": 0,
+   "stockMin": 0
+  }
+ ],
+ "depots": [
+  {
+   "id": 1,
+   "nom": "Magasin Principale"
+  },
+  {
+   "id": 2,
+   "nom": "Atelier"
+  },
+  {
+   "id": 3,
+   "nom": "Produits finis"
+  },
+  {
+   "id": 21,
+   "nom": "Chantier Marché test",
+   "chantier": 20
+  },
+  {
+   "id": 41,
+   "nom": "DEMO — Magasin de chantier"
+  },
+  {
+   "id": 42,
+   "nom": "DEMO — Atelier"
+  },
+  {
+   "id": 49,
+   "nom": "Chantier DEMO — Forage Aït Melloul",
+   "chantier": 48
+  }
+ ],
+ "users": [
+  {
+   "id": 4,
+   "login": "admin",
+   "nom": "Patron",
+   "role": "patron",
+   "pass": "3b1372d33403abbc:960d992d0c5640d2473b8999fd5bdb067eb3e1ec2faab99f7e44c125415e6fec"
+  },
+  {
+   "id": 5,
+   "login": "Magasin",
+   "nom": "Ali",
+   "role": "magasinier",
+   "pass": "b1526e446e88a038:e9fff6679f9b1a7a61adbb9b55f3b3c1cf62d6ee8728beee3dc8ae29ed7e62ea"
+  },
+  {
+   "id": 6,
+   "login": "vente",
+   "nom": "rkia",
+   "role": "comptable",
+   "pass": "538e619bbd1a2574:42ecce4032300bc3f2b4cff9f77e646f1effb14e29589a6068e2e92e7105e6c5"
+  }
+ ],
+ "documents": [
+  {
+   "id": 9,
+   "type": "bc",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BC-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 10,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "BR-2026-0001",
+   "statut": "transformé"
+  },
+  {
+   "id": 12,
+   "type": "bf",
+   "date": "2026-12-16",
+   "art": 11,
+   "qte": 20,
+   "frais": 0,
+   "num": "BF-2026-0001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 15,
+   "type": "facture_f",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120,
+     "kg": true
+    }
+   ],
+   "num": "FACTURE_F-2026-0001",
+   "statut": "brouillon",
+   "reference": "BR-2026-0001"
+  },
+  {
+   "id": 18,
+   "type": "br",
+   "date": "2026-12-15",
+   "tiers": 7,
+   "depot": 1,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 10,
+     "pu": 120
+    }
+   ],
+   "num": "BR-2026-0002",
+   "statut": "brouillon",
+   "reference": "BC-2026-0001"
+  },
+  {
+   "id": 67,
+   "type": "bc",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-BC-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 68,
+   "type": "br",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-BR-2026-001",
+   "statut": "brouillon",
+   "reference": "DEMO-BC-2026-001"
+  },
+  {
+   "id": 69,
+   "type": "facture_f",
+   "date": "2026-12-20",
+   "tiers": 37,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 100,
+     "pu": 85
+    },
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 1200
+    }
+   ],
+   "num": "DEMO-FF-2026-001",
+   "statut": "brouillon",
+   "reference": "DEMO-BR-2026-001",
+   "echeance": "2027-01-21",
+   "regle": 0
+  },
+  {
+   "id": 70,
+   "type": "devis",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-DEVIS-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 71,
+   "type": "bl",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-BL-2026-001",
+   "statut": "brouillon"
+  },
+  {
+   "id": 72,
+   "type": "facture",
+   "date": "2026-12-20",
+   "tiers": 36,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 60,
+     "pu": 150
+    },
+    {
+     "art": 39,
+     "qte": 1,
+     "pu": 1800
+    }
+   ],
+   "num": "DEMO-FACT-2026-001",
+   "statut": "brouillon",
+   "echeance": "2027-01-21",
+   "regle": 0
+  },
+  {
+   "id": 73,
+   "type": "transfert",
+   "date": "2026-12-20",
+   "tiers": 0,
+   "depot": 41,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 10
+    },
+    {
+     "art": 39,
+     "qte": 2
+    }
+   ],
+   "num": "DEMO-TRANSFERT-2026-001",
+   "statut": "brouillon",
+   "depot2": 42
+  },
+  {
+   "id": 74,
+   "type": "bf",
+   "date": "2026-12-20",
+   "tiers": 0,
+   "depot": 41,
+   "lignes": [],
+   "num": "DEMO-FAB-2026-001",
+   "statut": "brouillon",
+   "art": 40,
+   "qte": 1,
+   "frais": 250
+  }
+ ],
+ "nomenclatures": [
+  {
+   "id": 13,
+   "art": 11,
+   "lignes": [
+    {
+     "art": 8,
+     "qte": 2,
+     "pu": 0
+    }
+   ],
+   "frais": 8
+  },
+  {
+   "id": 43,
+   "art": 40,
+   "lignes": [
+    {
+     "art": 38,
+     "qte": 6
+    },
+    {
+     "art": 39,
+     "qte": 1
+    }
+   ],
+   "frais": 250
+  }
+ ],
+ "chantiers": [
+  {
+   "id": 48,
+   "reference": "DEMO-M-2026-001",
+   "nom": "DEMO — Forage Aït Melloul",
+   "client": 36,
+   "montant": 60000,
+   "montantHT": 60000,
+   "tva": 20,
+   "montantTTC": 72000,
+   "retenue": 7,
+   "tauxRG": 7,
+   "plafondRG": 5040,
+   "acompte": 0,
+   "date": "2026-11-24",
+   "dateFin": "2027-04-21",
+   "adresse": "Aït Melloul, région Souss-Massa",
+   "statut": "En cours",
+   "numero": "DEMO-M-2026-001",
+   "objet": "Forage, tubage et équipement d’un puits — marché fictif",
+   "maitreOuvrage": "Commune DEMO d’Aït Melloul",
+   "ice": "000000000000001",
+   "adresseMaitreOuvrage": "Aït Melloul, région Souss-Massa",
+   "aoOrigine": 45,
+   "localites": [
+    "Aït Melloul",
+    "Agadir"
+   ],
+   "revisionPrix": "Oui",
+   "rc": "DEMO-RC-001",
+   "cnss": "DEMO-CNSS-001",
+   "compteBancaire": 44,
+   "dateGarantieFin": "2028-04-20",
+   "receptionProvisoire": "",
+   "receptionDefinitive": "",
+   "garantieFin": "2028-04-20"
+  }
+ ],
+ "decomptes": [
+  {
+   "id": 60,
+   "chantier": 48,
+   "numero": "DEMO-DEC-001",
+   "date": "2026-12-21",
+   "designation": "Travaux réalisés — situation DEMO n°1",
+   "mode": "Décompte provisoire",
+   "qte": 1,
+   "pu": 23250,
+   "tva": 20,
+   "statut": "Brouillon"
+  }
+ ],
+ "paiements": [
+  {
+   "id": 61,
+   "chantier": 48,
+   "date": "2026-12-22",
+   "montant": 10000,
+   "mode": "Virement",
+   "ref": "DEMO-REG-001",
+   "echeance": "2027-01-01",
+   "statut": "Reçu"
+  }
+ ],
+ "stock": {
+  "8:1": 1.25,
+  "38:41": 120,
+  "39:41": 10
+ },
+ "parametres": {
+  "nom": "FORAGE ZOHOUR",
+  "tva": 20,
+  "tauxCautionDefinitive": 3,
+  "seuilCautions": 1000000,
+  "delaiCautionHeures": 48,
+  "delaiRestitutionJours": 30,
+  "delaiEncaissementJours": 30
+ },
+ "journal": [
+  {
+   "id": 14,
+   "date": "2026-12-16T22:46:28.170Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "stock"
+   ],
+   "note": "Validation avec mouvement de stock"
+  },
+  {
+   "id": 16,
+   "date": "2026-12-16T22:46:35.702Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 10,
+   "reference": "BR-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "date": "2026-12-16T22:46:49.201Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "validation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut"
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "date": "2026-12-16T22:46:52.527Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "transformation",
+   "collection": "documents",
+   "recordId": 9,
+   "reference": "BC-2026-0001",
+   "fields": [
+    "statut",
+    "document lié"
+   ],
+   "note": ""
+  },
+  {
+   "id": 76,
+   "date": "2026-12-22T10:16:34.992Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "modification",
+   "collection": "chantiers",
+   "recordId": 48,
+   "reference": "DEMO — Forage Aït Melloul",
+   "fields": [
+    "receptionProvisoire",
+    "receptionDefinitive",
+    "garantieFin"
+   ],
+   "note": ""
+  },
+  {
+   "id": 78,
+   "date": "2026-12-22T12:11:23.496Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "création",
+   "collection": "bordereauPrix",
+   "recordId": 77,
+   "reference": "#77",
+   "fields": [
+    "chantier",
+    "designation",
+    "unite",
+    "quantite",
+    "puHT",
+    "numero"
+   ],
+   "note": ""
+  },
+  {
+   "id": 80,
+   "date": "2026-12-22T12:12:49.542Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "création",
+   "collection": "situations",
+   "recordId": 79,
+   "reference": "#79",
+   "fields": [
+    "chantier",
+    "date",
+    "lignes",
+    "signatures",
+    "statut",
+    "numero"
+   ],
+   "note": ""
+  },
+  {
+   "id": 82,
+   "date": "2026-12-22T12:13:15.853Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "génération",
+   "collection": "attachements",
+   "recordId": 81,
+   "reference": "#81",
+   "fields": [
+    "document lié"
+   ],
+   "note": "Généré depuis SIT-002"
+  },
+  {
+   "id": 83,
+   "date": "2026-12-24T09:51:57.632Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "modification",
+   "collection": "chantiers",
+   "recordId": 48,
+   "reference": "DEMO — Forage Aït Melloul",
+   "fields": [
+    "garantieFin"
+   ],
+   "note": ""
+  },
+  {
+   "id": 180,
+   "date": "2026-12-25T11:11:22.549Z",
+   "user": "Import",
+   "role": "patron",
+   "action": "création",
+   "collection": "articles",
+   "reference": "96 articles",
+   "fields": [
+    "fiche"
+   ],
+   "note": "Import de LISTE_ARTICLES-ACHAT.xlsx"
+  },
+  {
+   "id": 341,
+   "date": "2026-12-25T11:37:01.788Z",
+   "user": "Import",
+   "role": "patron",
+   "action": "création",
+   "collection": "articles",
+   "reference": "160 articles composés",
+   "fields": [
+    "fiche",
+    "type"
+   ],
+   "note": "Import de LISTE_TUBES_TRS FABRIQUE PLEIN CREPINE.xlsx ; 52 types convertis"
+  },
+  {
+   "id": 342,
+   "date": "2026-12-25T12:13:41.116Z",
+   "user": "Patron",
+   "role": "patron",
+   "action": "modification",
+   "collection": "appelsOffres",
+   "recordId": 46,
+   "reference": "#46",
+   "fields": [
+    "groupement",
+    "dateJugement"
+   ],
+   "note": ""
+  }
+ ],
+ "avenants": [
+  {
+   "id": 75,
+   "chantier": 48,
+   "date": "2026-12-20",
+   "numero": "DEMO-AV-001",
+   "motif": "Avenant de démonstration sans incidence financière",
+   "montant": 0,
+   "dateFin": "2027-04-21",
+   "statut": "Actif"
+  }
+ ],
+ "couts": [
+  {
+   "id": 62,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "categorie": "Matériaux",
+   "designation": "Approvisionnement DEMO — consommables de forage",
+   "montant": 3500,
+   "reference": "DEMO-COUT-001"
+  }
+ ],
+ "phases": [
+  {
+   "id": 63,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "nom": "Forage du puits",
+   "quantite": 80,
+   "qtePrevue": 200,
+   "statut": "En cours"
+  },
+  {
+   "id": 64,
+   "chantier": 48,
+   "date": "2026-12-19",
+   "nom": "Pose du tubage",
+   "quantite": 60,
+   "qtePrevue": 160,
+   "statut": "En cours"
+  }
+ ],
+ "echeanciers": [
+  {
+   "id": 65,
+   "chantier": 48,
+   "date": "2027-01-21",
+   "designation": "Fin prévisionnelle des travaux DEMO",
+   "montant": 72000,
+   "statut": "Prévu"
+  }
+ ],
+ "importations": [
+  {
+   "id": 66,
+   "reference": "IMP-DEMO-2026-001",
+   "fournisseur": 37,
+   "incoterm": "FOB",
+   "devise": "USD",
+   "etd": "2026-12-10",
+   "eta": "2026-12-30",
+   "conteneurs": "DEMO-CONT-001",
+   "bl": "DEMO-BL-001",
+   "depot": 41,
+   "paiements": [
+    {
+     "montant": 1000,
+     "taux": 10.1,
+     "frais": 0,
+     "date": "2026-12-07",
+     "reference": "DEMO-SWIFT-001"
+    }
+   ],
+   "fret": {
+    "montant": 200,
+    "devise": "USD",
+    "taux": 10.1,
+    "prestataire": "Transport DEMO"
+   },
+   "transport": {
+    "montant": 1500,
+    "transporteur": "Transport local DEMO",
+    "matricule": "DEMO-TR-001",
+    "bonLivraison": "DEMO-BLIV-001",
+    "dateArrivee": "2026-12-30"
+   },
+   "douane": {
+    "di": 500,
+    "tpi": 50,
+    "tva": 2020,
+    "dum": "DEMO-DUM-001",
+    "origine": "DEMO — origine fictive",
+    "quittance": "DEMO-QUIT-001"
+   },
+   "transitaire": {
+    "honoraires": 250,
+    "magasinage": 100,
+    "surestaries": 0,
+    "visite": 80,
+    "autres": 0,
+    "reference": "DEMO-TRANS-001"
+   },
+   "articles": [
+    {
+     "art": 39,
+     "qte": 2,
+     "pu": 500,
+     "reference": "DEMO-ART-001"
+    }
+   ],
+   "pieces": {
+    "proforma": "DEMO-PRO-001",
+    "swift": "DEMO-SWIFT-001",
+    "fret": "DEMO-FRET-001",
+    "packing": "DEMO-PACK-001",
+    "transport": "DEMO-TRANS-001",
+    "douane": "DEMO-DUM-001",
+    "transitaire": "DEMO-TRANS-001"
+   },
+   "statut": "Brouillon",
+   "totalFobMad": 10100,
+   "fraisApproche": 4500,
+   "coutGlobal": 14600,
+   "tauxMoyen": 10.1,
+   "coefficient": 1.4455445544554455
+  }
+ ],
+ "appelsOffres": [
+  {
+   "id": 45,
+   "reference": "DEMO-AO-2026-048",
+   "type": "AOO",
+   "objet": "Forage et équipement d’un puits de démonstration",
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "estimationTTC": 78000,
+   "cautionProvisoireMontant": 1000,
+   "dateLimite": "2026-11-12T10:00",
+   "lieuExecution": "Aït Melloul, région Souss-Massa",
+   "lots": [
+    "Lot 1 — Forage et équipement"
+   ],
+   "statut": "Gagné",
+   "groupement": false,
+   "notes": "Donnée fictive de démonstration.",
+   "dateJugement": "2026-11-20"
+  },
+  {
+   "id": 46,
+   "reference": "DEMO-AO-2026-049",
+   "type": "AOO",
+   "objet": "Réalisation d’un forage — scénario de caution en attente",
+   "acheteurPublic": "Commune DEMO de Tikiouine",
+   "estimationTTC": 95000,
+   "cautionProvisoireMontant": 850,
+   "dateLimite": "2026-12-25T15:00",
+   "lieuExecution": "Tikiouine, région Souss-Massa",
+   "lots": [
+    "Lot unique — Forage"
+   ],
+   "statut": "Déposé",
+   "groupement": "Non",
+   "notes": "DEMO — scénario d’alerte : caution demandée à la banque, réception à suivre.",
+   "dateJugement": ""
+  },
+  {
+   "id": 47,
+   "reference": "DEMO-AO-2026-050",
+   "type": "AO",
+   "objet": "Réhabilitation d’un point d’eau — scénario de rappel",
+   "acheteurPublic": "Commune DEMO de Drarga",
+   "estimationTTC": 64000,
+   "cautionProvisoireMontant": 700,
+   "dateLimite": "2026-12-26T10:00",
+   "lieuExecution": "Drarga, région Souss-Massa",
+   "lots": [
+    "Lot 1 — Réhabilitation"
+   ],
+   "statut": "En préparation",
+   "groupement": false,
+   "notes": "DEMO — scénario d’alerte : vérifier la demande de caution avant dépôt."
+  }
+ ],
+ "comptesBancaires": [
+  {
+   "id": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "rib": "123456789012345678901234",
+   "intitule": "Compte DEMO FORAGE ZOHOUR"
+  }
+ ],
+ "cautions": [
+  {
+   "id": 50,
+   "type": "provisoire",
+   "reference": "DEMO-CAU-PROV-2026-001",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 1000,
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "lienType": "AppelOffres",
+   "lienId": 45,
+   "lot": "Lot 1 — Forage et équipement",
+   "intitule": "Caution provisoire — AO attribué",
+   "groupement": false,
+   "statut": "Restituée",
+   "dateDemande": "2026-10-23",
+   "dateValidation": "2026-10-24",
+   "dateRestitution": "2026-11-27",
+   "dateJugement": "2026-11-20",
+   "pdf": ""
+  },
+  {
+   "id": 51,
+   "type": "définitive",
+   "reference": "DEMO-CAU-DEF-2026-001",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 2160,
+   "acheteurPublic": "Commune DEMO d’Aït Melloul",
+   "lienType": "Marché",
+   "lienId": 48,
+   "lot": "Lot 1 — Forage et équipement",
+   "intitule": "Caution définitive — marché DEMO",
+   "groupement": false,
+   "statut": "Non restituée",
+   "dateDemande": "2026-11-24",
+   "dateValidation": "2026-11-26",
+   "dateRestitution": "",
+   "dateJugement": "",
+   "pdf": ""
+  },
+  {
+   "id": 52,
+   "type": "provisoire",
+   "reference": "DEMO-CAU-PROV-2026-002",
+   "compteBancaire": 44,
+   "banque": "Banque de démonstration (fictive)",
+   "montant": 850,
+   "acheteurPublic": "Commune DEMO de Tikiouine",
+   "lienType": "AppelOffres",
+   "lienId": 46,
+   "lot": "Lot unique — Forage",
+   "intitule": "Caution provisoire — demande en attente de confirmation",
+   "groupement": false,
+   "statut": "Demandée",
+   "dateDemande": "2026-12-18",
+   "dateValidation": "",
+   "dateRestitution": "",
+   "dateJugement": "",
+   "pdf": ""
+  }
+ ],
+ "bordereauPrix": [
+  {
+   "id": 53,
+   "chantier": 48,
+   "numero": "1",
+   "designation": "Forage du puits",
+   "unite": "ml",
+   "quantite": 200,
+   "puHT": 150
+  },
+  {
+   "id": 54,
+   "chantier": 48,
+   "numero": "2",
+   "designation": "Fourniture et pose du tubage PVC Ø160",
+   "unite": "ml",
+   "quantite": 160,
+   "puHT": 187.5
+  },
+  {
+   "id": 77,
+   "chantier": 48,
+   "designation": "sable",
+   "unite": "Kg",
+   "quantite": 10000,
+   "puHT": 2.5,
+   "numero": "3"
+  }
+ ],
+ "situations": [
+  {
+   "id": 55,
+   "chantier": 48,
+   "numero": "DEMO-SIT-001",
+   "date": "2026-12-19",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "localites": {
+      "Aït Melloul": 55,
+      "Agadir": 25
+     }
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "localites": {
+      "Aït Melloul": 40,
+      "Agadir": 20
+     }
+    }
+   ],
+   "signatures": {
+    "entreprise": {
+     "nom": "Responsable DEMO — Entreprise",
+     "date": "2026-12-19"
+    },
+    "bet": {
+     "nom": "BET DEMO — Contrôle",
+     "date": "2026-12-19"
+    },
+    "maitreOuvrage": {
+     "nom": "Commune DEMO — Maître d’ouvrage",
+     "date": "2026-12-19"
+    }
+   },
+   "statut": "Brouillon"
+  },
+  {
+   "id": 79,
+   "chantier": 48,
+   "date": "2026-12-22",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 300,
+     "localites": {
+      "Ait Baha": 300
+     },
+     "total": 300,
+     "totalLocalites": 300
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 100,
+     "localites": {
+      "Ait Baha": 100
+     },
+     "total": 100,
+     "totalLocalites": 100
+    },
+    {
+     "numero": "3",
+     "designation": "sable",
+     "unite": "Kg",
+     "quantite": 200,
+     "localites": {
+      "Ait Baha": 200
+     },
+     "total": 200,
+     "totalLocalites": 200
+    }
+   ],
+   "signatures": {
+    "entreprise": {
+     "nom": "Forage Zohor",
+     "date": "2026-12-21"
+    },
+    "bet": {
+     "nom": "Soufian",
+     "date": "2026-12-22"
+    },
+    "maitreOuvrage": {
+     "nom": "Abdessamad",
+     "date": "2026-12-22"
+    }
+   },
+   "statut": "Brouillon",
+   "numero": "SIT-002"
+  }
+ ],
+ "attachements": [
+  {
+   "id": 56,
+   "chantier": 48,
+   "numero": "DEMO-ATT-001",
+   "situation": 55,
+   "date": "2026-12-20",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "localites": {
+      "Aït Melloul": 55,
+      "Agadir": 25
+     }
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "localites": {
+      "Aït Melloul": 40,
+      "Agadir": 20
+     }
+    }
+   ],
+   "statut": "Brouillon"
+  },
+  {
+   "id": 81,
+   "chantier": 48,
+   "numero": "ATT-002",
+   "situation": 79,
+   "date": "2026-12-22",
+   "statut": "Brouillon",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 300,
+     "localites": {
+      "Ait Baha": 300
+     },
+     "total": 300,
+     "totalLocalites": 300
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 100,
+     "localites": {
+      "Ait Baha": 100
+     },
+     "total": 100,
+     "totalLocalites": 100
+    },
+    {
+     "numero": "3",
+     "designation": "sable",
+     "unite": "Kg",
+     "quantite": 200,
+     "localites": {
+      "Ait Baha": 200
+     },
+     "total": 200,
+     "totalLocalites": 200
+    }
+   ]
+  }
+ ],
+ "facturesMarche": [
+  {
+   "id": 57,
+   "chantier": 48,
+   "numero": "DEMO-FAC-001",
+   "date": "2026-12-20",
+   "ville": "Agadir",
+   "client": "Commune DEMO d’Aït Melloul",
+   "ice": "000000000000001",
+   "objet": "Travaux de forage et tubage — situation DEMO n°1",
+   "attachement": 56,
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "unite": "ml",
+     "quantite": 80,
+     "puHT": 150,
+     "montantHT": 12000
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "unite": "ml",
+     "quantite": 60,
+     "puHT": 187.5,
+     "montantHT": 11250
+    }
+   ],
+   "montantHT": 23250,
+   "tva": 4650,
+   "tauxTVA": 20,
+   "montantTTC": 27900,
+   "statut": "Brouillon"
+  }
+ ],
+ "decomptesProvisoires": [
+  {
+   "id": 58,
+   "chantier": 48,
+   "numero": "DEMO-DCP-001",
+   "date": "2026-12-21",
+   "lignes": [
+    {
+     "numero": "1",
+     "designation": "Forage du puits",
+     "quantitePartielle": 80,
+     "quantiteCumul": 80,
+     "puHT": 150,
+     "montantHT": 12000
+    },
+    {
+     "numero": "2",
+     "designation": "Fourniture et pose du tubage PVC Ø160",
+     "quantitePartielle": 60,
+     "quantiteCumul": 60,
+     "puHT": 187.5,
+     "montantHT": 11250
+    }
+   ],
+   "depenses": 23250,
+   "retenue": 2790,
+   "revision": 250,
+   "acomptesDeduits": 1000,
+   "montantHT": 23250,
+   "tva": 4650,
+   "montantTTC": 24360,
+   "statut": "Brouillon"
+  }
+ ],
+ "encaissements": [
+  {
+   "id": 59,
+   "chantier": 48,
+   "numero": "DEMO-ENC-001",
+   "date": "2026-12-22",
+   "montant": 10000,
+   "mode": "Virement",
+   "decompte": "DEMO-DCP-001",
+   "reference": "DEMO-REG-001",
+   "statut": "Encaissé"
+  }
+ ]
+}
