@@ -3924,5 +3924,7 @@
    "reference": "DEMO-REG-001",
    "statut": "Encaissé"
   }
- ]
+ ],
+ "sousTraitants": [],
+ "tresorerieMvt": []
 }
