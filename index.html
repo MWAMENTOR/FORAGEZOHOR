@@ -55,6 +55,12 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8f8f9}
 td.act{text-align:right;white-space:nowrap;width:1%}.act .btn{margin-left:4px}
 .status-pill{display:inline-block;padding:3px 9px;border-radius:30px;background:#eceeef;color:#50565b;font-size:12px;font-weight:700;white-space:nowrap}
 .status-pill.valide{background:#e2f3e9;color:#287349}.status-pill.brouillon{background:#edf1f3;color:#5e7077}.status-pill.transforme{background:#f4e8e0;color:#965534}
+.status-pill.non-facture{background:#fff0e8;color:#a94d21}.status-pill.a-regulariser{background:#fdeaea;color:#a63026}.status-pill.facture,.status-pill.paye{background:#e2f3e9;color:#287349}.status-pill.avance{background:#f4e8e0;color:#965534}.status-pill.prevu{background:#e8f0f6;color:#2c5d80}.status-pill.annule{background:#eceeef;color:#73797e;text-decoration:line-through}
+.stat-card.warn:before{background:#b44d20}.stat-card.ok:before{background:#287349}
+.tr-in{color:#287349;font-weight:700}.tr-out{color:#a94d21;font-weight:700}
+.tr-summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 14px}
+.tr-section{margin-top:20px}.tr-section h2{margin:0 0 10px;font-size:17px}
+.tender-filters input[type="date"]{max-width:170px}
 .vide{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;padding:30px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed #cbd0d4;border-radius:11px}
 .empty-mark{display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:13px;background:#f4e8e0;color:var(--water);font-size:22px;font-weight:700}
 .vide strong{color:var(--ink);font-size:16px}.vide span{margin:5px 0 15px;font-size:14px}
@@ -171,12 +177,15 @@ E.importations={t:'Gestion des importations',f:[['reference','N° dossier'],['fo
 E.nomenclatures={t:'Nomenclatures',f:[['art','Article fini','ref:articles'],['frais','Frais par unité (DH)'],['cout','Coût de revient (DH)']]};
 E.parametres={t:'Paramètres d’impression et gestion',f:[['nom','Raison sociale'],['adresse','Adresse'],['ville','Ville'],['tel','Téléphone'],['email','E-mail'],['ice','ICE'],['if','Identifiant fiscal (IF)'],['rc','Registre de commerce (RC)'],['patente','Taxe professionnelle'],['banque','Banque'],['rib','RIB'],['tva','TVA par défaut (%)','n'],['tauxCautionDefinitive','Caution définitive suggérée (%) — valeur par défaut 3 %','n'],['seuilCautions','Seuil d’alerte des cautions immobilisées (DH)','n'],['delaiCautionHeures','Délai avant alerte de réception de caution (heures)','n'],['delaiRestitutionJours','Délai de relance pour restitution (jours)','n'],['delaiEncaissementJours','Délai de relance d’encaissement (jours)','n'],['conditions','Conditions de règlement']]};
 E.alertes={t:'Alertes de gestion',f:[]};
+E.tresorerie={t:'Synthèse trésorerie',f:[]};
+E.sousTraitants={t:'Sous-traitants',f:[['nom','Nom / raison sociale'],['specialite','Spécialité'],['tel','Téléphone'],['ville','Ville'],['ice','CIN / ICE'],['tarif','Tarif convenu (DH)','n'],['notes','Notes'],['totalNonFacture','Non facturé (DH)','n'],['totalPaye','Total payé (DH)','n']]};
+E.tresorerieMvt={t:'Dépenses & mouvements',f:[['numero','N°'],['date','Date','d'],['sens','Sens',['Sortie','Entrée']],['categorie','Catégorie',['Sous-traitant (non facturé)','Avance sous-traitant','Carburant','Main d’œuvre / journaliers','Fournitures / pièces','Transport','Frais généraux','Autre dépense','Apport / Entrée diverse']],['sousTraitant','Sous-traitant','ref:sousTraitants'],['chantier','Marché / chantier','ref:chantiers'],['beneficiaire','Bénéficiaire'],['montant','Montant (DH)','n'],['mode','Mode',['Espèces','Chèque','Virement','Effet']],['compteBancaire','Compte bancaire','ref:comptesBancaires'],['reference','Référence pièce / chèque'],['statutFacture','Facturation',['Non facturé','À régulariser','Facturé','Sans objet']],['refFacture','N° facture de régularisation'],['motif','Motif / détail'],['statut','Statut',['Payé','Avance','Prévu','Annulé']]]};
 E.journal={t:'Journal des opérations',f:[['date','Date et heure'],['user','Utilisateur'],['role','Rôle'],['action','Opération'],['collection','Module'],['reference','Référence'],['fields','Champs modifiés'],['note','Détail']]};
 const DOC={bc:{l:'Bons de commande',tiers:'fournisseurs',nt:'br',nl:'Créer le bon de réception'},br:{l:'Bons de réception',tiers:'fournisseurs',nt:'facture_f',nl:'Créer la facture fournisseur'},facture_f:{l:'Factures fournisseur',tiers:'fournisseurs'},devis:{l:'Devis',tiers:'clients',nt:'bl',nl:'Créer le bon de livraison'},bl:{l:'Bons de livraison',tiers:'clients',nt:'facture',nl:'Créer la facture'},facture:{l:'Factures',tiers:'clients'},transfert:{l:'Transferts',d2:1},bf:{l:'Fabrication',fab:1}};
 Object.entries(DOC).forEach(([k,D])=>E[k]={t:D.l,f:D.tiers?[['num','N°'],['reference','Référence source'],['date','Date'],['tiers',D.tiers=='clients'?'Client':'Fournisseur','ref:'+D.tiers],['statut','Statut'],['total','Total HT (DH)']]:D.fab?[['num','N°'],['reference','Référence source'],['date','Date'],['art','Article','ref:articles'],['qte','Quantité'],['statut','Statut']]:[['num','N°'],['reference','Référence source'],['date','Date'],['depot','De','ref:depots'],['depot2','Vers','ref:depots'],['statut','Statut']]});
 E.bord={t:'Tableau de bord',f:[['k','Indicateur'],['v','Montant (DH)']]};
 const S={bc:'Bon de commande',br:'Bon de réception',facture_f:'Facture fournisseur',devis:'Devis',bl:'Bon de livraison',facture:'Facture'};
-const ORD=['bord','alertes','stock','bc','br','facture_f','importations','transfert','nomenclatures','bf','devis','bl','facture','appelsOffres','comptesBancaires','cautions','chantiers','ficheMarche','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements','decomptes','paiements','avenants','couts','phases','echeanciers','suivi','clients','fournisseurs','articles','depots','users','parametres','journal'];
+const ORD=['bord','alertes','stock','bc','br','facture_f','importations','transfert','nomenclatures','bf','devis','bl','facture','appelsOffres','comptesBancaires','cautions','chantiers','ficheMarche','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements','decomptes','paiements','avenants','couts','phases','echeanciers','suivi','tresorerie','tresorerieMvt','sousTraitants','clients','fournisseurs','articles','depots','users','parametres','journal'];
 const ROLEDOC={atelier:['bf','transfert'],magasinier:['bc','br','bl','transfert','bf']};
 // Chaque groupe est une entrée du menu Marchés ; ses écrans sont affichés en onglets.
 const MARKET_GROUPS=[
@@ -192,11 +201,12 @@ const SECTIONS=[
  ['Fabrication',['transfert','nomenclatures','bf']],
  ['Appels d’offres',['appelsOffres','comptesBancaires','cautions']],
  ['Marchés',MARKET_GROUPS.flatMap(([,keys])=>keys)],
+ ['Trésorerie',['tresorerie','tresorerieMvt','sousTraitants']],
  ['Référentiels',['clients','fournisseurs','articles','depots','users']],
  ['Configuration',['parametres','journal']]
 ];
-let me=null,cur=null,rows=[],edit=null,q='',R={},cautionTab='Tous',aoStatus='Tous',aoBuyer='Tous',selectedMarket=0,articleFamily='*',articleKind='*';
-const drt=k=>me.droits[k=='bord'?'decomptes':k=='suivi'||k==='ficheMarche'?'chantiers':DOC[k]?'documents':k];
+let me=null,cur=null,rows=[],edit=null,q='',R={},cautionTab='Tous',aoStatus='Tous',aoBuyer='Tous',selectedMarket=0,articleFamily='*',articleKind='*',trSens='Tous',trCat='Toutes',trFact='Toutes',trStatut='Tous',trSub='',trMarket='',trFrom='',trTo='';
+const drt=k=>me.droits[k=='bord'?'decomptes':k=='suivi'||k==='ficheMarche'?'chantiers':k==='tresorerie'?'tresorerieMvt':DOC[k]?'documents':k];
 const allowed=k=>((k!='suivi'&&k!='bord')||me.droits.decomptes)&&(!DOC[k]||!ROLEDOC[me.role]||ROLEDOC[me.role].includes(k));
 const art=id=>(R.articles||[]).find(a=>a.id==id)||{},coll=()=>DOC[cur]?'documents':cur;
 const textKey=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
@@ -278,9 +288,10 @@ const LIST_COLS={
  facturesMarche:['chantier','numero','date','montantTTC','statut'],
  decomptesProvisoires:['chantier','numero','date','montantTTC','statut'],
  encaissements:['chantier','numero','date','montant','mode','reference'],
- decomptes:['chantier','numero','date','designation','qte','pu','statut']
+ decomptes:['chantier','numero','date','designation','qte','pu','statut'],
+ sousTraitants:['nom','specialite','tel','ville','totalNonFacture','totalPaye']
 };
-const QUICK_ACTIONS=[['devis','Nouveau devis'],['bc','Nouveau bon de commande'],['appelsOffres','Nouvel appel d’offres'],['chantiers','Nouveau marché'],['encaissements','Nouvel encaissement']];
+const QUICK_ACTIONS=[['devis','Nouveau devis'],['bc','Nouveau bon de commande'],['appelsOffres','Nouvel appel d’offres'],['chantiers','Nouveau marché'],['encaissements','Nouvel encaissement'],['tresorerieMvt','Dépense sous-traitant']];
 const isNum=f=>f[2]==='n'||/\(DH\)/.test(f[1]);
 const cellText=(f,r)=>{const v=show(f,r);if(v===undefined||v===null||v==='')return'—';if(f[2]==='d')return pd(String(v).slice(0,10));if(isNum(f)&&Number.isFinite(Number(v)))return/DH/.test(f[1])?pf(v):Number(v).toLocaleString('fr-FR',{maximumFractionDigits:3});return esc(v)};
 const f2=n=>Number(n).toFixed(2),marketHT=m=>Number(m?.montantHT??m?.montant??0),marketTTC=m=>Number(m?.montantTTC||marketHT(m)*(1+Number(m?.tva??20)/100));
@@ -292,7 +303,8 @@ function alertContent(){
   {title:'Échéances des appels d’offres',items:a.appels||[],route:'appelsOffres',line:x=>`${esc(x.statut)} · ${x.days>=0?`J-${x.days}`:''} · ${x.heure?new Date(x.heure).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}`,name:x=>x.reference},
   {title:'Cautions à suivre',items:a.cautions||[],route:'cautions',line:x=>`${esc(x.statut)} · ${esc(x.banque||'')}`,name:x=>x.reference,amount:x=>x.montant},
   {title:'Marchés à encaisser',items:a.marches||[],route:'suivi',line:x=>x.dateFin?`${esc(x.statut||'À encaisser')} · Échéance ${pd(x.dateFin)} · Réf. ${esc(x.reference||'—')}`:`Solde restant à recevoir`,name:x=>x.chantier,amount:x=>x.solde},
-  {title:'Avancement et documents des marchés',items:a.travaux||[],route:'ficheMarche',line:x=>`${esc(x.ligne||'')} ${x.avancement!==undefined?`${x.avancement} % · `:''}${esc(x.statut)}`,name:x=>x.marche||x.reference}
+  {title:'Avancement et documents des marchés',items:a.travaux||[],route:'ficheMarche',line:x=>`${esc(x.ligne||'')} ${x.avancement!==undefined?`${x.avancement} % · `:''}${esc(x.statut)}`,name:x=>x.marche||x.reference},
+  {title:'Trésorerie et sous-traitance',items:a.tresorerie||[],route:'tresorerieMvt',line:x=>`${esc(x.beneficiaire||'')} · ${pd(x.date)} · ${esc(x.statut)}`,name:x=>x.numero,amount:x=>x.montant}
  ];
  const count=alertCount();
  if(!count)return`<div class="alert-overview ok"><div><strong>Aucune alerte en cours</strong><p>Les stocks, appels d’offres, cautions et marchés sont à jour.</p></div><span class="alert-count">✓</span></div>`;
@@ -300,8 +312,8 @@ function alertContent(){
 }
 function bord(){const totals=(R.chantiers||[]).map(marketTotals),total=key=>totals.reduce((s,t)=>s+t[key],0),
  sum=t=>R.documents.filter(d=>d.type==t&&d.statut!='brouillon').reduce((s,d)=>s+tot(d),0),val=Object.entries(R.stock||{}).reduce((s,[k,v])=>s+v*(art(k.split(':')[0]).prix||0),0);
- const tva=+(R.parametres?.tva??20)/100;
- return[['Ventes facturées HT (factures validées)',sum('facture')],['Ventes facturées TTC',sum('facture')*(1+tva)],['Achats facturés HT (factures fournisseur validées)',sum('facture_f')],['Marchés : facturé TTC (factures validées)',total('billed')],['Marchés : encaissé',total('paid')],['Marchés : reste à encaisser',total('due')],['Valeur du stock (prix moyen)',val]].map(([k,v],i)=>({id:i,k,v:f2(v)}))}
+ const tva=+(R.parametres?.tva??20)/100,tr=me.droits.tresorerieMvt?trTotals():null;
+ return[['Ventes facturées HT (factures validées)',sum('facture')],['Ventes facturées TTC',sum('facture')*(1+tva)],['Achats facturés HT (factures fournisseur validées)',sum('facture_f')],['Marchés : facturé TTC (factures validées)',total('billed')],['Marchés : encaissé',total('paid')],['Marchés : reste à encaisser',total('due')],...(tr?[['Trésorerie : dépenses sous-traitants non facturées',tr.subUninvoiced],['Trésorerie : solde net',tr.netBalance]]:[]),['Valeur du stock (prix moyen)',val]].map(([k,v],i)=>({id:i,k,v:f2(v)}))}
 const pf=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pd=s=>{if(!s)return'—';const d=new Date(s+'T00:00:00');return Number.isNaN(d.getTime())?esc(s):d.toLocaleDateString('fr-FR')};
 const ptable=(heads,body)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${heads.length}" class="empty-row">Aucune ligne enregistrée</td></tr>`}</tbody></table>`;
@@ -451,7 +463,179 @@ function printRecord(r){
  if(cur==='paiements')return printPayment((R.paiements||[]).find(p=>p.id==r.id)||r);
  if(cur==='nomenclatures')return printNomenclature((R.nomenclatures||[]).find(n=>n.id==r.id)||r);
  if(cur==='cautions')return printCaution((R.cautions||[]).find(x=>x.id==r.id)||r);
+ if(cur==='tresorerieMvt')return printTresorerieMvt((R.tresorerieMvt||[]).find(x=>x.id==r.id)||r);
  if(['bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'].includes(cur))return printMarketDocument((R[cur]||[]).find(x=>x.id==r.id)||r);
+}
+const pillClass=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]+/g,'-');
+const isSubCat=c=>['Sous-traitant (non facturé)','Avance sous-traitant'].includes(c);
+const isSubMvt=x=>Boolean(x.sousTraitant)||isSubCat(x.categorie);
+const trName=x=>{const s=x.sousTraitant?(R.sousTraitants||[]).find(v=>v.id==x.sousTraitant):null;return s?s.nom+(x.beneficiaire?' · '+x.beneficiaire:''):(x.beneficiaire||'—')};
+const trMarketName=x=>x.chantier?((R.chantiers||[]).find(m=>m.id==x.chantier)?.nom||'—'):'—';
+const trAccountName=x=>x.compteBancaire?((R.comptesBancaires||[]).find(a=>a.id==x.compteBancaire)?.intitule||'—'):(x.mode==='Espèces'?'Caisse (Espèces)':'—');
+function trTotals(){
+ const mvts=(R.tresorerieMvt||[]).filter(x=>x.statut!=='Annulé');
+ const realized=mvts.filter(x=>x.statut==='Payé'||x.statut==='Avance');
+ const marketIn=(R.chantiers||[]).reduce((s,c)=>s+Number(c.acompte||0),0)+(R.encaissements||[]).reduce((s,e)=>s+Number(e.montant||0),0);
+ const clientInvIn=(R.documents||[]).filter(d=>d.type==='facture'&&d.statut!=='brouillon').reduce((s,d)=>s+Number(d.regle||0),0);
+ const suppInvOut=(R.documents||[]).filter(d=>d.type==='facture_f'&&d.statut!=='brouillon').reduce((s,d)=>s+Number(d.regle||0),0);
+ const trIn=realized.filter(x=>x.sens==='Entrée').reduce((s,x)=>s+Number(x.montant||0),0);
+ const trOut=realized.filter(x=>x.sens==='Sortie').reduce((s,x)=>s+Number(x.montant||0),0);
+ const subOut=realized.filter(x=>x.sens==='Sortie'&&isSubMvt(x)).reduce((s,x)=>s+Number(x.montant||0),0);
+ const subUninvoiced=realized.filter(x=>x.sens==='Sortie'&&isSubMvt(x)&&['Non facturé','À régulariser'].includes(x.statutFacture)).reduce((s,x)=>s+Number(x.montant||0),0);
+ const allUninvoiced=realized.filter(x=>x.sens==='Sortie'&&['Non facturé','À régulariser'].includes(x.statutFacture)).reduce((s,x)=>s+Number(x.montant||0),0);
+ const plannedOut=mvts.filter(x=>x.sens==='Sortie'&&x.statut==='Prévu').reduce((s,x)=>s+Number(x.montant||0),0);
+ const cashNet=realized.filter(x=>x.mode==='Espèces').reduce((s,x)=>s+(x.sens==='Entrée'?1:-1)*Number(x.montant||0),0);
+ const totalIn=marketIn+clientInvIn+trIn,totalOut=suppInvOut+trOut;
+ return{marketIn,clientInvIn,suppInvOut,trIn,trOut,subOut,subUninvoiced,allUninvoiced,plannedOut,cashNet,totalIn,totalOut,netBalance:totalIn-totalOut,realized,mvts};
+}
+function trFiltered(source){
+ const ql=q.toLowerCase();
+ return(source||R.tresorerieMvt||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.id-a.id).filter(x=>{
+  if(trSens!=='Tous'&&x.sens!==trSens)return false;
+  if(trCat!=='Toutes'&&x.categorie!==trCat)return false;
+  if(trFact==='Non facturé ou à régulariser'){if(!['Non facturé','À régulariser'].includes(x.statutFacture))return false}
+  else if(trFact!=='Toutes'&&x.statutFacture!==trFact)return false;
+  if(trStatut!=='Tous'&&x.statut!==trStatut)return false;
+  if(trSub&&String(x.sousTraitant||'')!==trSub)return false;
+  if(trMarket&&String(x.chantier||'')!==trMarket)return false;
+  if(trFrom&&String(x.date||'')<trFrom)return false;
+  if(trTo&&String(x.date||'')>trTo)return false;
+  if(ql&&!`${x.numero||''} ${x.categorie||''} ${trName(x)} ${trMarketName(x)} ${x.reference||''} ${x.motif||''} ${x.refFacture||''}`.toLowerCase().includes(ql))return false;
+  return true;
+ });
+}
+function trBySubcontractor(){
+ const subs=R.sousTraitants||[],mvts=(R.tresorerieMvt||[]).filter(x=>x.statut!=='Annulé'&&x.sens==='Sortie'&&isSubMvt(x));
+ const map=new Map();
+ subs.forEach(s=>map.set('s:'+s.id,{id:s.id,nom:s.nom,specialite:s.specialite||'—',count:0,avances:0,paye:0,nonFacture:0,facture:0}));
+ mvts.forEach(x=>{
+  const key=x.sousTraitant?'s:'+x.sousTraitant:'b:'+String(x.beneficiaire||'Divers').toLowerCase();
+  if(!map.has(key))map.set(key,{id:x.sousTraitant||'',nom:x.sousTraitant?trName(x):(x.beneficiaire||'Sous-traitant non référencé'),specialite:'Non référencé',count:0,avances:0,paye:0,nonFacture:0,facture:0});
+  const row=map.get(key),m=Number(x.montant||0);
+  if(x.statut==='Payé'||x.statut==='Avance'){
+   row.count++;row.paye+=m;
+   if(x.statut==='Avance')row.avances+=m;
+   if(['Non facturé','À régulariser'].includes(x.statutFacture))row.nonFacture+=m;
+   else if(x.statutFacture==='Facturé')row.facture+=m;
+  }
+ });
+ return[...map.values()].filter(r=>r.count>0||r.id).sort((a,b)=>b.nonFacture-a.nonFacture||b.paye-a.paye);
+}
+function tresorerieDashboard(rw){
+ const t=trTotals(),subRows=trBySubcontractor();
+ const marketMap=new Map();
+ t.realized.filter(x=>x.chantier).forEach(x=>{
+  if(!marketMap.has(x.chantier)){const m=(R.chantiers||[]).find(c=>c.id==x.chantier);marketMap.set(x.chantier,{id:x.chantier,nom:m?.nom||`Marché #${x.chantier}`,subNonFact:0,autresOut:0,totalOut:0,totalIn:0})}
+  const r=marketMap.get(x.chantier),amt=Number(x.montant||0);
+  if(x.sens==='Entrée')r.totalIn+=amt;
+  else{r.totalOut+=amt;if(isSubMvt(x)&&['Non facturé','À régulariser'].includes(x.statutFacture))r.subNonFact+=amt;else r.autresOut+=amt}
+ });
+ const marketRows=[...marketMap.values()].sort((a,b)=>b.totalOut-a.totalOut);
+ const recentUninvoiced=t.realized.filter(x=>x.sens==='Sortie'&&['Non facturé','À régulariser'].includes(x.statutFacture)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.id-a.id).slice(0,10);
+ const toRegularize=t.mvts.filter(x=>x.statutFacture==='À régulariser').length;
+ return`<div class="bar quick-actions">${rw?`<button class="btn" id="tr-new-sub-exp">+ Dépense sous-traitant (non facturée)</button><button class="btn sec" id="tr-new-mvt">+ Autre mouvement</button><button class="btn sec" id="tr-new-sub">+ Nouveau sous-traitant</button>`:''}<button class="btn sec" id="tr-print-summary">Imprimer / PDF</button><button class="btn sec" id="tr-export-all">Exporter CSV</button></div>
+ <div class="stats-grid">
+  <article class="stat-card ${t.netBalance>=0?'ok':'warn'}"><div class="stat-label">Solde net de trésorerie</div><div class="stat-value">${pf(t.netBalance)}<span class="stat-unit">DH</span></div></article>
+  <article class="stat-card warn"><div class="stat-label">Sous-traitants non facturés</div><div class="stat-value">${pf(t.subUninvoiced)}<span class="stat-unit">DH</span></div></article>
+  <article class="stat-card"><div class="stat-label">Toutes dépenses non facturées</div><div class="stat-value">${pf(t.allUninvoiced)}<span class="stat-unit">DH</span></div></article>
+  <article class="stat-card ok"><div class="stat-label">Total encaissements (marchés + factures + entrées)</div><div class="stat-value">${pf(t.totalIn)}<span class="stat-unit">DH</span></div></article>
+  <article class="stat-card"><div class="stat-label">Total décaissements (fournisseurs + trésorerie)</div><div class="stat-value">${pf(t.totalOut)}<span class="stat-unit">DH</span></div></article>
+  <article class="stat-card"><div class="stat-label">Mouvements prévus (à payer)</div><div class="stat-value">${pf(t.plannedOut)}<span class="stat-unit">DH</span></div></article>
+ </div>
+ <div class="alert-overview ${toRegularize?'':'ok'}"><div><strong>${toRegularize} dépense${toRegularize===1?'':'s'} à régulariser</strong><p>Détail encaissements : Marchés ${pf(t.marketIn)} DH · Factures clients réglées ${pf(t.clientInvIn)} DH · Entrées diverses ${pf(t.trIn)} DH. Décaissements : Factures fournisseurs réglées ${pf(t.suppInvOut)} DH · Trésorerie ${pf(t.trOut)} DH · Net espèces ${pf(t.cashNet)} DH.</p></div><button class="btn sec" id="tr-view-uninvoiced">Voir tout le non facturé</button></div>
+ <section class="tr-section"><h2>Suivi par sous-traitant</h2>${subRows.length?`<div class="content-panel"><table><thead><tr><th>Sous-traitant</th><th>Spécialité</th><th class="num">Opérations</th><th class="num">Avances (DH)</th><th class="num">Non facturé (DH)</th><th class="num">Facturé (DH)</th><th class="num">Total payé (DH)</th><th class="act">Actions</th></tr></thead><tbody>${subRows.map(s=>`<tr><td><strong>${esc(s.nom)}</strong></td><td>${esc(s.specialite)}</td><td class="num">${s.count}</td><td class="num">${pf(s.avances)}</td><td class="num tr-out">${pf(s.nonFacture)}</td><td class="num tr-in">${pf(s.facture)}</td><td class="num"><strong>${pf(s.paye)}</strong></td><td class="act">${s.id?`<button class="btn sec" data-tr-sub-filter="${s.id}">Détail</button>${rw?` <button class="btn" data-tr-sub-pay="${s.id}">+ Payer</button>`:''}`:'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="vide"><strong>Aucune dépense sous-traitant enregistrée</strong><span>Ajoutez vos sous-traitants ou saisissez une première dépense non facturée.</span></div>'}</section>
+ <section class="tr-section"><h2>Dépenses de trésorerie par marché / chantier</h2>${marketRows.length?`<div class="content-panel"><table><thead><tr><th>Marché / chantier</th><th class="num">Sous-traitance non facturée (DH)</th><th class="num">Autres dépenses (DH)</th><th class="num">Total sorties (DH)</th><th class="num">Entrées (DH)</th><th class="act">Actions</th></tr></thead><tbody>${marketRows.map(m=>`<tr><td><strong>${esc(m.nom)}</strong></td><td class="num tr-out">${pf(m.subNonFact)}</td><td class="num">${pf(m.autresOut)}</td><td class="num"><strong>${pf(m.totalOut)}</strong></td><td class="num tr-in">${pf(m.totalIn)}</td><td class="act"><button class="btn sec" data-tr-mkt-filter="${m.id}">Détail</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="form-help">Associez vos mouvements de trésorerie à un marché pour suivre le coût réel par chantier.</p>'}</section>
+ <section class="tr-section"><h2>Dernières dépenses non facturées</h2>${recentUninvoiced.length?`<div class="content-panel"><table><thead><tr><th>N°</th><th>Date</th><th>Catégorie</th><th>Sous-traitant / Bénéficiaire</th><th>Marché</th><th>Facturation</th><th class="num">Montant (DH)</th><th class="act">Actions</th></tr></thead><tbody>${recentUninvoiced.map(x=>`<tr><td>${esc(x.numero||'—')}</td><td>${pd(x.date)}</td><td>${esc(x.categorie||'—')}</td><td>${esc(trName(x))}</td><td>${esc(trMarketName(x))}</td><td><span class="status-pill ${pillClass(x.statutFacture)}">${esc(x.statutFacture)}</span></td><td class="num tr-out">− ${pf(x.montant)}</td><td class="act"><button class="btn sec" data-tr-print-one="${x.id}">PDF</button>${rw?` <button class="btn sec" data-tr-edit-one="${x.id}">Modifier</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="form-help">Aucune dépense non facturée en cours.</p>'}</section>`;
+}
+function tresorerieMvtContent(rw){
+ const cats=E.tresorerieMvt.f.find(f=>f[0]==='categorie')[2],facts=E.tresorerieMvt.f.find(f=>f[0]==='statutFacture')[2],stats=E.tresorerieMvt.f.find(f=>f[0]==='statut')[2];
+ const items=trFiltered(),realized=items.filter(x=>x.statut==='Payé'||x.statut==='Avance');
+ const sumIn=realized.filter(x=>x.sens==='Entrée').reduce((s,x)=>s+Number(x.montant||0),0);
+ const sumOut=realized.filter(x=>x.sens==='Sortie').reduce((s,x)=>s+Number(x.montant||0),0);
+ const sumNonFact=realized.filter(x=>x.sens==='Sortie'&&['Non facturé','À régulariser'].includes(x.statutFacture)).reduce((s,x)=>s+Number(x.montant||0),0);
+ return`<div class="tender-filters">
+  <select id="tr-sens" aria-label="Filtrer par sens">${['Tous','Sortie','Entrée'].map(x=>`<option ${trSens===x?'selected':''}>${x}</option>`).join('')}</select>
+  <select id="tr-cat" aria-label="Filtrer par catégorie"><option value="Toutes">Toutes catégories</option>${cats.map(x=>`<option ${trCat===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+  <select id="tr-fact" aria-label="Filtrer par facturation"><option value="Toutes">Toutes facturations</option><option value="Non facturé ou à régulariser" ${trFact==='Non facturé ou à régulariser'?'selected':''}>Non facturé / à régulariser</option>${facts.map(x=>`<option ${trFact===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+  <select id="tr-statut" aria-label="Filtrer par statut"><option value="Tous">Tous statuts</option>${stats.map(x=>`<option ${trStatut===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+  <select id="tr-sub" aria-label="Filtrer par sous-traitant"><option value="">Tous sous-traitants</option>${(R.sousTraitants||[]).map(s=>`<option value="${s.id}" ${trSub==String(s.id)?'selected':''}>${esc(s.nom)}</option>`).join('')}</select>
+  <select id="tr-market" aria-label="Filtrer par marché"><option value="">Tous marchés</option>${(R.chantiers||[]).map(m=>`<option value="${m.id}" ${trMarket==String(m.id)?'selected':''}>${esc(m.nom)}</option>`).join('')}</select>
+  <input id="tr-from" type="date" aria-label="Date début" value="${esc(trFrom)}"><input id="tr-to" type="date" aria-label="Date fin" value="${esc(trTo)}">
+  <button class="btn sec" id="tr-reset-filters">Réinitialiser</button>
+  <button class="btn sec" id="tr-print-list">Imprimer (PDF)</button>
+  <button class="btn sec" id="tr-export-csv">Exporter CSV</button>
+ </div>
+ <div class="tr-summary-strip">
+  <div class="import-total"><span>Lignes affichées</span><strong>${items.length}</strong></div>
+  <div class="import-total"><span>Entrées réalisées</span><strong class="tr-in">${pf(sumIn)} DH</strong></div>
+  <div class="import-total"><span>Sorties réalisées</span><strong class="tr-out">${pf(sumOut)} DH</strong></div>
+  <div class="import-total"><span>Dont non facturé / à régulariser</span><strong class="tr-out">${pf(sumNonFact)} DH</strong></div>
+  <div class="import-total"><span>Solde filtré</span><strong>${pf(sumIn-sumOut)} DH</strong></div>
+ </div>
+ ${items.length?`<div class="content-panel"><table><thead><tr><th>N°</th><th>Date</th><th>Catégorie</th><th>Sous-traitant / Bénéficiaire</th><th>Marché</th><th>Mode / Compte</th><th>Facturation</th><th>Statut</th><th class="num">Montant (DH)</th><th class="act">Actions</th></tr></thead><tbody>${items.map(x=>`<tr><td><strong>${esc(x.numero||'—')}</strong></td><td>${pd(x.date)}</td><td>${esc(x.categorie||'—')}${x.motif?`<br><small style="color:var(--mute)">${esc(x.motif)}</small>`:''}</td><td>${esc(trName(x))}</td><td>${esc(trMarketName(x))}</td><td>${esc(x.mode||'—')}<br><small style="color:var(--mute)">${esc(trAccountName(x))}${x.reference?' · '+esc(x.reference):''}</small></td><td><span class="status-pill ${pillClass(x.statutFacture)}">${esc(x.statutFacture||'Non facturé')}</span>${x.refFacture?`<br><small style="color:var(--mute)">${esc(x.refFacture)}</small>`:''}</td><td><span class="status-pill ${pillClass(x.statut)}">${esc(x.statut||'Payé')}</span></td><td class="num ${x.sens==='Entrée'?'tr-in':'tr-out'}">${x.sens==='Entrée'?'+':'−'} ${pf(x.montant)}</td><td class="act"><button class="btn sec" data-print="${x.id}">PDF</button>${rw?` <button class="btn sec" data-e="${x.id}">Modifier</button> <button class="btn del" data-d="${x.id}" aria-label="Supprimer">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<div class="vide"><div class="empty-mark">+</div><strong>Aucun mouvement trouvé</strong><span>Ajoutez une dépense sous-traitant ou modifiez vos filtres.</span>${rw?'<button class="btn" id="create-first">Nouvelle dépense sous-traitant</button>':''}</div>`}`;
+}
+function tresorerieForm(r){
+ const cats=E.tresorerieMvt.f.find(f=>f[0]==='categorie')[2],modes=E.tresorerieMvt.f.find(f=>f[0]==='mode')[2],facts=E.tresorerieMvt.f.find(f=>f[0]==='statutFacture')[2],stats=E.tresorerieMvt.f.find(f=>f[0]==='statut')[2];
+ const d={sens:'Sortie',categorie:'Sous-traitant (non facturé)',mode:'Espèces',statutFacture:'Non facturé',statut:'Payé',date:new Date().toLocaleDateString('en-CA'),...r};
+ const opt=(list,val)=>list.map(o=>`<option ${val===o?'selected':''}>${esc(o)}</option>`).join('');
+ $('#fm').innerHTML=`<div class="form document-entry-form"><div class="document-form-head"><div><span class="document-kicker">Trésorerie</span><br><strong>${esc(r.numero||'Nouveau mouvement / dépense')}</strong></div>${r.statutFacture?`<span class="status-pill ${pillClass(r.statutFacture)}">${esc(r.statutFacture)}</span>`:''}</div>
+ <div class="import-grid">
+  <div><label>Date *</label><input data-k="date" type="date" value="${esc(d.date||'')}"></div>
+  <div><label>Sens *</label><select data-k="sens">${opt(['Sortie','Entrée'],d.sens)}</select></div>
+  <div><label>Catégorie *</label><select data-k="categorie">${opt(cats,d.categorie)}</select></div>
+  <div>${sel(d,'sousTraitant','Sous-traitant (si applicable)','sousTraitants')}</div>
+  <div><label>Bénéficiaire (nom libre si non référencé)</label><input data-k="beneficiaire" value="${esc(d.beneficiaire||'')}" placeholder="Ex : équipe forage, chauffeur, station…"></div>
+  <div>${sel(d,'chantier','Marché / chantier lié','chantiers')}</div>
+  <div><label>Montant (DH) *</label><input data-k="montant" type="number" min="0.01" step="0.01" value="${esc(d.montant??'')}"></div>
+  <div><label>Mode de règlement *</label><select data-k="mode">${opt(modes,d.mode)}</select></div>
+  <div id="tr-bank-wrap">${sel(d,'compteBancaire','Compte bancaire (vide = Caisse)','comptesBancaires')}</div>
+  <div><label>Référence pièce / chèque / reçu</label><input data-k="reference" value="${esc(d.reference||'')}"></div>
+  <div><label>Statut de facturation</label><select data-k="statutFacture">${opt(facts,d.statutFacture)}</select></div>
+  <div><label>N° facture (si régularisée / reçue)</label><input data-k="refFacture" value="${esc(d.refFacture||'')}"></div>
+  <div><label>Statut du paiement</label><select data-k="statut">${opt(stats,d.statut)}</select></div>
+  <div style="grid-column:span 2"><label>Motif / détail des travaux ou de la dépense</label><input data-k="motif" value="${esc(d.motif||'')}" placeholder="Ex : pose tubage puits 2, location compresseur 3 jours, avance…"></div>
+ </div>
+ <p class="form-help">Astuce : pour les dépenses de sous-traitants sans facture, laissez « Non facturé ». Si une facture arrive plus tard, modifiez simplement la ligne vers « Facturé » avec son numéro.</p>
+ <p class="err" id="fe"></p>
+ <div class="document-form-actions">${r.id?'<button type="button" class="btn sec" id="tr-print-btn">Imprimer le reçu / PDF</button>':''}<button type="button" class="btn" id="ok">Enregistrer</button><button type="button" class="btn sec" id="no">Annuler</button></div></div>`;
+ const catEl=$('#fm [data-k="categorie"]'),sensEl=$('#fm [data-k="sens"]'),factEl=$('#fm [data-k="statutFacture"]'),statEl=$('#fm [data-k="statut"]'),modeEl=$('#fm [data-k="mode"]'),bankWrap=$('#tr-bank-wrap');
+ const syncBank=()=>{bankWrap.style.opacity=modeEl.value==='Espèces'?'.6':'1'};
+ modeEl.onchange=syncBank;syncBank();
+ catEl.onchange=()=>{
+  if(catEl.value==='Apport / Entrée diverse'){sensEl.value='Entrée';factEl.value='Sans objet'}
+  else{sensEl.value='Sortie';if(isSubCat(catEl.value)&&factEl.value==='Sans objet')factEl.value='Non facturé';if(catEl.value==='Avance sous-traitant'&&!r.id)statEl.value='Avance'}
+ };
+ if($('#tr-print-btn'))$('#tr-print-btn').onclick=()=>printTresorerieMvt(r);
+ $('#no').onclick=()=>{edit=null;$('#fm').innerHTML=''};
+ $('#ok').onclick=async()=>{
+  const b={id:r.id,...collect()};
+  const button=$('#ok');button.disabled=true;
+  try{await api('tresorerieMvt','POST',b);edit=null;await load();shell()}catch(x){button.disabled=false;$('#fe').textContent=x.message}
+ };
+}
+function printTresorerieMvt(r){
+ const sub=r.sousTraitant?(R.sousTraitants||[]).find(s=>s.id==r.sousTraitant):null;
+ const market=r.chantier?(R.chantiers||[]).find(m=>m.id==r.chantier):null;
+ const amount=Number(r.montant||0),minor=Math.round(amount*100),dirhams=Math.floor(minor/100),centimes=minor%100;
+ const isIn=r.sens==='Entrée',title=isIn?'Reçu d’encaissement / entrée':'Bon de décaissement / dépense';
+ const body=`<div class="panel"><h2 class="panel-title">Détail du règlement</h2><p><strong>${esc(r.categorie||'—')}</strong>${r.motif?' — '+esc(r.motif):''}</p><p>Statut de facturation : <strong>${esc(r.statutFacture||'Non facturé')}</strong>${r.refFacture?' · Facture n° '+esc(r.refFacture):''}</p></div><p>Arrêté le présent ${isIn?'reçu':'bon'} à la somme de <strong>${frenchNumber(dirhams)} dirhams et ${frenchNumber(centimes)} centimes</strong>.</p>`;
+ const totals=`<div class="totals"><div class="total-row grand"><span>${isIn?'Montant encaissé':'Montant décaissé'}</span><strong>${pf(amount)} DH</strong></div></div>`;
+ printLayout({title,number:r.numero||`TR-${r.id}`,subtitle:r.statut||'Trésorerie',meta:[['Date',pd(r.date)],['Mode',r.mode||'—'],['Compte / Caisse',trAccountName(r)],['Référence',r.reference||'—'],['Marché / chantier',market?.nom||'—'],['Statut',r.statut||'Payé']],party:`<span>${isIn?'Versé par':'Bénéficiaire / sous-traitant'}</span><strong>${esc(trName(r))}</strong>${sub?.specialite?`<div>${esc(sub.specialite)}</div>`:''}${sub?.tel?`<div>Tél. : ${esc(sub.tel)}</div>`:''}${sub?.ice?`<div>CIN / ICE : ${esc(sub.ice)}</div>`:''}`,body,totals,signatures:['Établi par / Caisse','Validé par (Direction)','Bénéficiaire / Sous-traitant']});
+}
+function printTresorerieList(items,title='Journal de trésorerie'){
+ const realized=items.filter(x=>x.statut==='Payé'||x.statut==='Avance');
+ const sumIn=realized.filter(x=>x.sens==='Entrée').reduce((s,x)=>s+Number(x.montant||0),0);
+ const sumOut=realized.filter(x=>x.sens==='Sortie').reduce((s,x)=>s+Number(x.montant||0),0);
+ const sumNonFact=realized.filter(x=>x.sens==='Sortie'&&['Non facturé','À régulariser'].includes(x.statutFacture)).reduce((s,x)=>s+Number(x.montant||0),0);
+ const body=ptable(['N°','Date','Catégorie','Sous-traitant / Bénéficiaire','Marché','Mode','Facturation','Statut','Montant'],items.map(x=>`<tr><td>${esc(x.numero||'—')}</td><td>${pd(x.date)}</td><td>${esc(x.categorie||'—')}</td><td>${esc(trName(x))}</td><td>${esc(trMarketName(x))}</td><td>${esc(x.mode||'—')}</td><td>${esc(x.statutFacture||'—')}</td><td>${esc(x.statut||'—')}</td><td class="num">${x.sens==='Entrée'?'+':'−'} ${pf(x.montant)} DH</td></tr>`).join(''));
+ const totals=`<div class="totals"><div class="total-row"><span>Total entrées</span><strong>${pf(sumIn)} DH</strong></div><div class="total-row"><span>Total sorties</span><strong>${pf(sumOut)} DH</strong></div><div class="total-row"><span>Dont non facturé / à régulariser</span><strong>${pf(sumNonFact)} DH</strong></div><div class="total-row grand"><span>Solde net</span><strong>${pf(sumIn-sumOut)} DH</strong></div></div>`;
+ printLayout({title,number:new Date().toLocaleDateString('fr-FR'),subtitle:'Trésorerie & sous-traitance',meta:[['Opérations',String(items.length)],['Période',trFrom||trTo?`${trFrom?pd(trFrom):'…'} au ${trTo?pd(trTo):'…'}`:'Toutes dates']],body,totals,signatures:false,landscape:true});
+}
+function printTresorerieSummary(){
+ const t=trTotals(),subs=trBySubcontractor();
+ const subTable=ptable(['Sous-traitant','Spécialité','Opérations','Avances','Non facturé','Facturé','Total payé'],subs.map(s=>`<tr><td>${esc(s.nom)}</td><td>${esc(s.specialite)}</td><td class="num">${s.count}</td><td class="num">${pf(s.avances)} DH</td><td class="num">${pf(s.nonFacture)} DH</td><td class="num">${pf(s.facture)} DH</td><td class="num"><strong>${pf(s.paye)} DH</strong></td></tr>`).join(''));
+ const totals=`<div class="totals"><div class="total-row"><span>Encaissements marchés (acomptes + encaissements)</span><strong>${pf(t.marketIn)} DH</strong></div><div class="total-row"><span>Factures clients réglées</span><strong>${pf(t.clientInvIn)} DH</strong></div><div class="total-row"><span>Entrées diverses trésorerie</span><strong>${pf(t.trIn)} DH</strong></div><div class="total-row"><span>Factures fournisseurs réglées</span><strong>− ${pf(t.suppInvOut)} DH</strong></div><div class="total-row"><span>Sorties trésorerie réalisées</span><strong>− ${pf(t.trOut)} DH</strong></div><div class="total-row"><span>Dont sous-traitants non facturés</span><strong>${pf(t.subUninvoiced)} DH</strong></div><div class="total-row grand"><span>Solde net de trésorerie</span><strong>${pf(t.netBalance)} DH</strong></div></div>`;
+ printLayout({title:'Synthèse de trésorerie',number:new Date().toLocaleDateString('fr-FR'),subtitle:'Situation financière & sous-traitance',meta:[['Sous-traitants suivis',String(subs.length)],['Dépenses non facturées',`${pf(t.allUninvoiced)} DH`],['Prévu à payer',`${pf(t.plannedOut)} DH`]],body:`<h2 class="panel-title">Récapitulatif par sous-traitant</h2>${subTable}`,totals,signatures:false,landscape:true});
 }
 // Source unique des montants d'un marché : factures validées et encaissements (acompte historique compris).
 function marketTotals(c){
@@ -593,7 +777,7 @@ function priceImportForm(){
  $('#price-import-save').onclick=async()=>{let imported=0;try{const market=Number($('#price-import-market').value),file=$('#price-import-file').files[0];if(!market)throw new Error('Sélectionnez un marché');if(!file)throw new Error('Choisissez un fichier CSV');const prices=parsePriceCsv(await file.text());for(const price of prices){await api('bordereauPrix','POST',{chantier:market,...price});imported++}alert(`${imported} ligne(s) importée(s) dans le bordereau.`);await load();shell()}catch(error){$('#price-import-error').textContent=imported?`Import interrompu après ${imported} ligne(s) : ${error.message}`:error.message}};
 }
 async function refs(){
- const keys=['clients','fournisseurs','articles','depots','chantiers','nomenclatures','decomptes','paiements','importations','avenants','couts','phases','echeanciers','documents','users','appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements','stock','alertes','journal'].filter(k=>me.droits[k]);
+ const keys=['clients','fournisseurs','articles','depots','chantiers','nomenclatures','decomptes','paiements','importations','avenants','couts','phases','echeanciers','documents','users','appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements','sousTraitants','tresorerieMvt','stock','alertes','journal'].filter(k=>me.droits[k]);
  keys.push('parametres');
  const results=await Promise.all(keys.map(k=>api(k)));
  keys.forEach((k,i)=>R[k]=results[i]);
@@ -608,6 +792,9 @@ async function load(fetch=true){if(fetch)await refs();E.stock.f=[['famille','Fam
  :cur==='ficheMarche'?R.chantiers||[]
  :cur=='importations'?(R.importations||[]).map(d=>({id:d.id,...d,...importTotals(d),coutGlobal:d.coutGlobal??importTotals(d).total,coefficient:d.coefficient??importTotals(d).coefficient,fournisseurNom:(R.fournisseurs||[]).find(x=>x.id==d.fournisseur)?.nom||'—'}))
  :cur=='alertes'?[]
+ :cur=='tresorerie'?[]
+ :cur=='sousTraitants'?(R.sousTraitants||[]).map(s=>{const mine=(R.tresorerieMvt||[]).filter(x=>x.sousTraitant==s.id&&x.sens==='Sortie'&&(x.statut==='Payé'||x.statut==='Avance'));return{...s,totalPaye:mine.reduce((a,x)=>a+Number(x.montant||0),0),totalNonFacture:mine.filter(x=>['Non facturé','À régulariser'].includes(x.statutFacture)).reduce((a,x)=>a+Number(x.montant||0),0)}})
+ :cur=='tresorerieMvt'?(R.tresorerieMvt||[]).slice().reverse()
  :cur=='journal'?R.journal||[]
  :['situations','attachements','facturesMarche','decomptesProvisoires','encaissements','cautions'].includes(cur)?(R[cur]||[]).slice().reverse()
  :DOC[cur]?R.documents.filter(d=>d.type==cur).map(d=>({...d,total:tot(d).toFixed(2)})).reverse():R[cur]}
@@ -737,7 +924,7 @@ function loginView(){$('#root').innerHTML=`<div class="login"><div class="login-
  $('#login-form').onsubmit=go}
 function start(){navigate(ORD.find(k=>E[k]&&drt(k)&&allowed(k)))}
 async function navigate(k){cur=k;edit=null;q='';await load();shell();window.scrollTo(0,0)}
-function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)==='rw'&&!['suivi','stock','bord'].includes(cur),newAllowed=rw&&!['attachements','facturesMarche','ficheMarche'].includes(cur),e=E[cur];
+function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)==='rw'&&!['suivi','stock','bord','tresorerie'].includes(cur),newAllowed=rw&&!['attachements','facturesMarche','ficheMarche'].includes(cur),e=E[cur];
  const cols=e.f.filter(f=>!LIST_COLS[cur]||LIST_COLS[cur].includes(f[0])).filter(f=>f[0]!=='reference'||rows.some(r=>r.reference)).filter(f=>f[2]!=='p'&&(rows.length==0||rows.some(r=>r[f[0]]!==undefined)||!['prix'].includes(f[0])));
  const heads=scope=>cols.map(f=>`<th${scope}${isNum(f)?' class="num"':''}>${f[1]}</th>`).join('');
  const quick=QUICK_ACTIONS.filter(([k])=>ks.includes(k)&&drt(k)==='rw').map(([k,l])=>`<button class="btn sec" data-quick="${k}">+ ${l}</button>`).join('');
@@ -751,6 +938,8 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
  const content=()=>cur=='parametres'
   ?`<div class="print-settings-card"><div class="print-settings-icon">⎙</div><div><strong>Personnalisez vos documents PDF</strong><p>Ajoutez le logo et les coordonnées de l’entreprise. Ces informations seront utilisées sur les factures, devis, réceptions, suivis de marché et impressions du stock.</p></div></div>`
   :cur=='alertes'?alertContent()
+  :cur=='tresorerie'?tresorerieDashboard(drt('tresorerieMvt')==='rw')
+  :cur=='tresorerieMvt'?tresorerieMvtContent(rw)
   :cur=='suivi'?`<div class="market-grid">${marketOverview()}</div>`
   :cur==='ficheMarche'?marketFileContent(selectedMarket)
   :cur=='appelsOffres'?tenderContent(list,rw)
@@ -768,10 +957,10 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
  $('#root').innerHTML=`<div class="app"><nav><b><span class="brand-mark">FZ</span><span>FORAGE ZOHOUR</span></b><div class="nav-groups">${navSections}</div>
  <div class="u">${esc(me.nom)} · ${esc(me.role)}<br><a id="out">Se déconnecter</a></div></nav>
  <main id="main-content"><header class="topbar"><div class="crumb">${section} <span aria-hidden="true">/</span> ${groupName?`${groupName} <span aria-hidden="true">/</span> `:''}<strong>${e.t}</strong></div><div class="user-chip"><span class="user-dot">${esc(initials)}</span><span>${esc(me.nom)}</span></div></header>
- <section class="page-head"><div><h1>${e.t}</h1><p>${cur=='bord'?'Vue d’ensemble de votre activité':cur=='parametres'?'Coordonnées utilisées dans les documents et les PDF':cur=='alertes'?'Stocks, factures échues et soldes de marchés à surveiller':cur=='journal'?'Historique des actions enregistrées dans la gestion':`${section} · ${rw?'Gérez et consultez vos fiches':'Consultez les informations disponibles'}`}</p></div></section>
+ <section class="page-head"><div><h1>${e.t}</h1><p>${cur=='bord'?'Vue d’ensemble de votre activité':cur=='parametres'?'Coordonnées utilisées dans les documents et les PDF':cur=='alertes'?'Stocks, factures échues et soldes de marchés à surveiller':cur=='tresorerie'?'Suivi des encaissements, décaissements et dépenses sous-traitants non facturées':cur=='tresorerieMvt'?'Saisissez les dépenses de sous-traitants non facturées, avances, caisse et banque':cur=='sousTraitants'?'Référentiel des sous-traitants et suivi de leurs paiements':cur=='journal'?'Historique des actions enregistrées dans la gestion':`${section} · ${rw?'Gérez et consultez vos fiches':'Consultez les informations disponibles'}`}</p></div></section>
  ${tabs}
  ${['decomptes','paiements'].includes(cur)?'<p class="err">Ancien écran, conservé pour l’historique : ses saisies ne comptent plus dans les totaux. Utilisez « Factures de marchés » et « Encaissements ».</p>':''}
- <div class="bar">${['bord','parametres','alertes'].includes(cur)?'':`<div class="search-wrap"><input id="q" type="search" aria-label="Rechercher dans ${e.t}" placeholder="Rechercher dans ${e.t.toLowerCase()}…" value="${esc(q)}"></div><span class="result-count" id="result-count">${list.length} ${list.length==1?'résultat':'résultats'}</span>`}${newAllowed?`<button class="btn" id="new">${cur=='parametres'?'Configurer l’impression':'+ Ajouter'}</button>`:''}${cur==='articles'?articleTools(rw):''}${cur==='bordereauPrix'&&rw?'<button class="btn sec" id="import-prices">Importer CSV</button>':''}${cur=='stock'?'<button class="btn sec" id="print-report">Imprimer l’état du stock</button>':''}${cur=='suivi'?'<button class="btn sec" id="export-summary">Exporter le récapitulatif (CSV)</button>':''}${cur=='bord'&&me.role=='patron'?'<button class="btn sec" id="backup">Sauvegarder les données</button>':''}</div>
+ <div class="bar">${['bord','parametres','alertes','tresorerie'].includes(cur)?'':`<div class="search-wrap"><input id="q" type="search" aria-label="Rechercher dans ${e.t}" placeholder="Rechercher dans ${e.t.toLowerCase()}…" value="${esc(q)}"></div><span class="result-count" id="result-count">${cur==='tresorerieMvt'?trFiltered().length:list.length} ${(cur==='tresorerieMvt'?trFiltered().length:list.length)==1?'résultat':'résultats'}</span>`}${newAllowed?`<button class="btn" id="new">${cur=='parametres'?'Configurer l’impression':'+ Ajouter'}</button>`:''}${cur==='articles'?articleTools(rw):''}${cur==='bordereauPrix'&&rw?'<button class="btn sec" id="import-prices">Importer CSV</button>':''}${cur=='stock'?'<button class="btn sec" id="print-report">Imprimer l’état du stock</button>':''}${cur=='suivi'?'<button class="btn sec" id="export-summary">Exporter le récapitulatif (CSV)</button>':''}${cur=='bord'&&me.role=='patron'?'<button class="btn sec" id="backup">Sauvegarder les données</button>':''}</div>
  <div id="fm"></div><div id="data-view">${content()}</div></main></div>`;
  document.querySelectorAll('nav a[data-k]').forEach(a=>a.onclick=()=>navigate(a.dataset.k));
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
@@ -793,7 +982,30 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
  document.querySelectorAll('[data-alert-route]').forEach(b=>b.onclick=()=>navigate(b.dataset.alertRoute));
  const bindRows=()=>{if($('#create-first'))$('#create-first').onclick=()=>form({});
   if($('#market-file-select'))$('#market-file-select').onchange=()=>{selectedMarket=Number($('#market-file-select').value);edit=null;$('#fm').innerHTML='';$('#data-view').innerHTML=content();bindRows()};
-  document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=async()=>{await navigate(b.dataset.quick);form({})});
+  document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=async()=>{await navigate(b.dataset.quick);form(b.dataset.quick==='tresorerieMvt'?{sens:'Sortie',categorie:'Sous-traitant (non facturé)',statutFacture:'Non facturé',mode:'Espèces',statut:'Payé'}:{})});
+  if($('#tr-new-sub-exp'))$('#tr-new-sub-exp').onclick=async()=>{await navigate('tresorerieMvt');form({sens:'Sortie',categorie:'Sous-traitant (non facturé)',statutFacture:'Non facturé',mode:'Espèces',statut:'Payé'})};
+  if($('#tr-new-mvt'))$('#tr-new-mvt').onclick=async()=>{await navigate('tresorerieMvt');form({})};
+  if($('#tr-new-sub'))$('#tr-new-sub').onclick=async()=>{await navigate('sousTraitants');form({})};
+  if($('#tr-print-summary'))$('#tr-print-summary').onclick=printTresorerieSummary;
+  if($('#tr-export-all'))$('#tr-export-all').onclick=()=>{const prev=cur;cur='tresorerieMvt';exportCsv(R.tresorerieMvt||[],'tresorerie-mouvements.csv');cur=prev};
+  if($('#tr-view-uninvoiced'))$('#tr-view-uninvoiced').onclick=()=>{trSens='Sortie';trCat='Toutes';trFact='Non facturé ou à régulariser';trStatut='Tous';trSub='';trMarket='';trFrom='';trTo='';navigate('tresorerieMvt')};
+  document.querySelectorAll('[data-tr-sub-filter]').forEach(b=>b.onclick=()=>{trSens='Sortie';trCat='Toutes';trFact='Toutes';trStatut='Tous';trSub=b.dataset.trSubFilter;trMarket='';trFrom='';trTo='';navigate('tresorerieMvt')});
+  document.querySelectorAll('[data-tr-sub-pay]').forEach(b=>b.onclick=async()=>{const id=Number(b.dataset.trSubPay);await navigate('tresorerieMvt');form({sens:'Sortie',categorie:'Sous-traitant (non facturé)',sousTraitant:id,statutFacture:'Non facturé',mode:'Espèces',statut:'Payé'})});
+  document.querySelectorAll('[data-tr-mkt-filter]').forEach(b=>b.onclick=()=>{trSens='Tous';trCat='Toutes';trFact='Toutes';trStatut='Tous';trSub='';trMarket=b.dataset.trMktFilter;trFrom='';trTo='';navigate('tresorerieMvt')});
+  document.querySelectorAll('[data-tr-print-one]').forEach(b=>b.onclick=()=>printTresorerieMvt((R.tresorerieMvt||[]).find(x=>x.id==b.dataset.trPrintOne)));
+  document.querySelectorAll('[data-tr-edit-one]').forEach(b=>b.onclick=async()=>{const rec=(R.tresorerieMvt||[]).find(x=>x.id==b.dataset.trEditOne);await navigate('tresorerieMvt');if(rec)form(rec)});
+  const redrawTr=()=>{$('#data-view').innerHTML=content();if($('#result-count'))$('#result-count').textContent=`${trFiltered().length} ${trFiltered().length==1?'résultat':'résultats'}`;bindRows()};
+  if($('#tr-sens'))$('#tr-sens').onchange=e=>{trSens=e.target.value;redrawTr()};
+  if($('#tr-cat'))$('#tr-cat').onchange=e=>{trCat=e.target.value;redrawTr()};
+  if($('#tr-fact'))$('#tr-fact').onchange=e=>{trFact=e.target.value;redrawTr()};
+  if($('#tr-statut'))$('#tr-statut').onchange=e=>{trStatut=e.target.value;redrawTr()};
+  if($('#tr-sub'))$('#tr-sub').onchange=e=>{trSub=e.target.value;redrawTr()};
+  if($('#tr-market'))$('#tr-market').onchange=e=>{trMarket=e.target.value;redrawTr()};
+  if($('#tr-from'))$('#tr-from').onchange=e=>{trFrom=e.target.value;redrawTr()};
+  if($('#tr-to'))$('#tr-to').onchange=e=>{trTo=e.target.value;redrawTr()};
+  if($('#tr-reset-filters'))$('#tr-reset-filters').onclick=()=>{trSens='Tous';trCat='Toutes';trFact='Toutes';trStatut='Tous';trSub='';trMarket='';trFrom='';trTo='';q='';if($('#q'))$('#q').value='';redrawTr()};
+  if($('#tr-print-list'))$('#tr-print-list').onclick=()=>printTresorerieList(trFiltered());
+  if($('#tr-export-csv'))$('#tr-export-csv').onclick=()=>exportCsv(trFiltered(),'tresorerie-mouvements.csv');
   if($('#ao-status'))$('#ao-status').onchange=()=>{aoStatus=$('#ao-status').value;$('#data-view').innerHTML=content();bindRows()};
   if($('#ao-buyer'))$('#ao-buyer').onchange=()=>{aoBuyer=$('#ao-buyer').value;$('#data-view').innerHTML=content();bindRows()};
   document.querySelectorAll('[data-ao-edit]').forEach(b=>b.onclick=()=>form(list.find(r=>r.id==b.dataset.aoEdit)));
@@ -813,7 +1025,7 @@ function shell(){const ks=ORD.filter(k=>E[k]&&drt(k)&&allowed(k)),rw=drt(cur)===
   document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printRecord(list.find(r=>r.id==b.dataset.print)));
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer cette fiche ?'))return;
    try{await api(coll()+'?id='+b.dataset.d,'DELETE');await load();shell()}catch(x){alert(x.message)}});bindMarketButtons()};
- if($('#q'))$('#q').oninput=e=>{q=e.target.value;list=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));$('#data-view').innerHTML=content();$('#result-count').textContent=`${list.length} ${list.length==1?'résultat':'résultats'}`;bindRows()};
+ if($('#q'))$('#q').oninput=e=>{q=e.target.value;list=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));$('#data-view').innerHTML=content();const n=cur==='tresorerieMvt'?trFiltered().length:list.length;$('#result-count').textContent=`${n} ${n==1?'résultat':'résultats'}`;bindRows()};
   if(newAllowed)$('#new').onclick=()=>form(cur==='parametres'?(R.parametres||{nom:'FORAGE ZOHOUR',tva:20}):{});
   bindRows();
   if($('#print-report'))$('#print-report').onclick=printStock;
@@ -904,7 +1116,7 @@ function openedForm(r){
  box.querySelector('input:not([readonly]):not([type=file]):not([type=hidden]),select')?.focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat&&e.target.matches('#fm .form:not(.document-entry-form) input:not([type=file]):not([type=checkbox])')&&!e.target.closest('table')){e.preventDefault();$('#fm #ok')?.click()}});
-function renderForm(r){edit=r;if(['cautions','situations','decomptesProvisoires'].includes(cur))return marketForm(r);if(DOC[cur])return docForm(r);if(cur==='nomenclatures')return nomForm(r);if(cur==='importations')return importForm(r);if(cur==='parametres')return paramForm(r);if(cur==='appelsOffres'&&r.lots)r={...r,lots:Array.isArray(r.lots)?r.lots.join(', '):r.lots};if(cur==='articles'&&!r.id){const like=articleFamily!=='*'&&(R.articles||[]).find(a=>(a.famille||'')===articleFamily);if(like)r={famille:like.famille,unite:like.unite,type:like.type,...r}}if(cur==='chantiers')r={...r,montantHT:r.montantHT??r.montant??'',tva:r.tva??20,tauxRG:r.tauxRG??r.retenue??'',dateGarantieFin:r.dateGarantieFin??r.garantieFin??''};const e=E[cur],formFields=cur==='chantiers'?e.f.filter(([k])=>!['retenue','acompte','garantieFin'].includes(k)):e.f,autoNumber=['bordereauPrix','attachements','facturesMarche','encaissements'].includes(cur);
+function renderForm(r){edit=r;if(['cautions','situations','decomptesProvisoires'].includes(cur))return marketForm(r);if(DOC[cur])return docForm(r);if(cur==='nomenclatures')return nomForm(r);if(cur==='importations')return importForm(r);if(cur==='parametres')return paramForm(r);if(cur==='tresorerieMvt')return tresorerieForm(r);if(cur==='appelsOffres'&&r.lots)r={...r,lots:Array.isArray(r.lots)?r.lots.join(', '):r.lots};if(cur==='articles'&&!r.id){const like=articleFamily!=='*'&&(R.articles||[]).find(a=>(a.famille||'')===articleFamily);if(like)r={famille:like.famille,unite:like.unite,type:like.type,...r}}if(cur==='chantiers')r={...r,montantHT:r.montantHT??r.montant??'',tva:r.tva??20,tauxRG:r.tauxRG??r.retenue??'',dateGarantieFin:r.dateGarantieFin??r.garantieFin??''};const e=E[cur],formFields=cur==='chantiers'?e.f.filter(([k])=>!['retenue','acompte','garantieFin'].includes(k)):cur==='sousTraitants'?e.f.filter(([k])=>!['totalNonFacture','totalPaye'].includes(k)):e.f,autoNumber=['bordereauPrix','attachements','facturesMarche','encaissements'].includes(cur);
  const fieldHtml=([k,l,t])=>`<div>${autoNumber&&k==='numero'?(r.id?`<label>${l} (automatique)</label><input value="${esc(r[k]||'')}" readonly>`:`<p class="form-help">${l} attribué automatiquement à l’enregistrement.</p>`):`<label>${l}</label>`+(String(t).startsWith('ref:')?`<select data-k="${k}" data-r="1"><option value="">—</option>${R[t.slice(4)].map(o=>`<option value="${o.id}" ${r[k]==o.id?'selected':''}>${esc(o.nom||o.intitule||o.reference||o.objet||o.numero||'#'+o.id)}</option>`).join('')}</select>`:Array.isArray(t)
   ?`<select data-k="${k}">${(r[k]&&!t.includes(r[k])?[r[k],...t]:t).map(o=>`<option ${r[k]==o?'selected':''}>${esc(o)}</option>`).join('')}</select>`
    :`<input data-k="${k}" type="${t=='n'?'number':t=='p'?'password':t=='d'?'date':t=='dt'?'datetime-local':'text'}" step="any" value="${t=='p'?'':esc(r[k]??(k=='stockMin'&&!r.id?0:k=='kgm'&&!r.id?0:''))}" ${k==='famille'?'list="family-list" placeholder="Choisir ou créer une famille" autocomplete="off"':''} ${cur==='chantiers'&&k==='montantTTC'?'readonly':''} ${t=='p'&&r.id?'placeholder="Laisser vide pour ne pas changer"':''}>`)}</div>`;

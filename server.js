@@ -21,25 +21,13 @@ db = db || {
   depots: [{ id: 1, nom: 'Magasin Principale' }, { id: 2, nom: 'Atelier' }, { id: 3, nom: 'Produits finis' }],
   users: [{ id: 4, login: 'admin', nom: 'Patron', role: 'patron', pass: hash('admin123') }]
 };
-
-let lastBackupDay = '';
-const save = () => {
-  fs.writeFileSync(FILE + '.tmp', JSON.stringify(db, null, 1));
-  fs.renameSync(FILE + '.tmp', FILE);
-  sauve();
-};
-function sauve() {
-  const day = new Date().toISOString().slice(0, 10);
-  if (day === lastBackupDay) return;
-  const d = path.join(path.dirname(FILE), 'sauvegardes');
-  fs.mkdirSync(d, { recursive: true });
-  fs.copyFileSync(FILE, path.join(d, `data-${day}.json`));
-  lastBackupDay = day;
-}
+const save = () => { fs.writeFileSync(FILE + '.tmp', JSON.stringify(db, null, 1)); fs.renameSync(FILE + '.tmp', FILE); sauve(); };
+function sauve() { const d = path.join(path.dirname(FILE), 'sauvegardes'); fs.mkdirSync(d, { recursive: true }); fs.copyFileSync(FILE, path.join(d, 'data-' + new Date().toISOString().slice(0, 10) + '.json')); }
 setInterval(sauve, 24 * 60 * 60 * 1000).unref();
 ['documents','nomenclatures','chantiers','decomptes','paiements','importations','journal'].forEach(k=>db[k]=db[k]||[]);db.stock=db.stock||{};
 ['avenants','couts','phases','echeanciers'].forEach(k=>db[k]=db[k]||[]);db.stock=db.stock||{};
 ['appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'].forEach(k=>db[k]=db[k]||[]);
+['sousTraitants','tresorerieMvt'].forEach(k=>db[k]=db[k]||[]);
 (db.documents||[]).forEach(d=>{if(d.reference===undefined&&d.ref)d.reference=d.ref;delete d.ref});
 (db.articles||[]).forEach(a=>{if(a.stockMin===undefined)a.stockMin=0});
 (db.chantiers||[]).forEach(c=>{if(!c.statut)c.statut='En cours'});
@@ -81,7 +69,9 @@ Object.assign(F,{
   attachements:['chantier','numero','situation','date','lignes','statut'],
   facturesMarche:['chantier','numero','date','ville','client','ice','objet','attachement','lignes','montantHT','tva','tauxTVA','montantTTC','statut'],
   decomptesProvisoires:['chantier','numero','date','lignes','depenses','depensesAnterieures','retenue','revision','acomptesDeduits','montantHT','tva','montantTTC','statut'],
-  encaissements:['chantier','numero','date','montant','mode','decompte','reference','statut']
+  encaissements:['chantier','numero','date','montant','mode','decompte','reference','statut'],
+  sousTraitants:['nom','specialite','tel','ville','ice','tarif','notes'],
+  tresorerieMvt:['numero','date','sens','categorie','sousTraitant','chantier','beneficiaire','montant','mode','compteBancaire','reference','statutFacture','refFacture','motif','statut']
 });
 const marketCollections=['appelsOffres','comptesBancaires','cautions','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'];
 const marketDocuments=['decomptes','paiements','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'];
@@ -89,6 +79,8 @@ Object.assign(P.patron,{avenants:'rw',couts:'rw',phases:'rw',echeanciers:'rw'});
 Object.assign(P.comptable,{avenants:'rw',couts:'rw',phases:'rw',echeanciers:'rw'});
 Object.assign(P.patron,{importations:'rw'});
 Object.assign(P.comptable,{importations:'rw'});
+Object.assign(P.patron,{sousTraitants:'rw',tresorerieMvt:'rw'});
+Object.assign(P.comptable,{sousTraitants:'rw',tresorerieMvt:'rw'});
 marketCollections.forEach(k=>{P.patron[k]='rw';P.comptable[k]='rw'});
 P.secretariat={...P.comptable};
 P.chefChantier={chantiers:'r',situations:'rw',bordereauPrix:'r',attachements:'r',alertes:'r'};
@@ -96,7 +88,6 @@ P.atelier={...P.atelier};
 P.magasinier.chantiers='r';P.magasinier.phases='rw';P.magasinier.avenants='r';P.magasinier.couts='r';P.magasinier.echeanciers='r';
 P.atelier.phases='rw';P.atelier.avenants='r';P.atelier.couts='r';P.atelier.echeanciers='r';
 P.patron.journal='r';['patron','comptable','secretariat','magasinier','atelier','chefChantier'].forEach(role=>{if(P[role])P[role].alertes='r'});
-
 // ---- stock et documents ----
 const num=t=>t.toUpperCase()+'-'+new Date().getFullYear()+'-'+String(db.documents.filter(d=>d.type===t).length+1).padStart(4,'0');
 const art=id=>db.articles.find(a=>a.id==id)||{};
@@ -110,9 +101,14 @@ const nextMarketNumber=(collection,marketId,prefix)=>{
   const used=db[collection].filter(x=>x.chantier==marketId).map(x=>Number(String(x.numero||'').match(/(\d+)$/)?.[1]||0));
   return`${prefix}-${String(Math.max(0,...used)+1).padStart(3,'0')}`;
 };
+const nextTrNumber=()=>{
+  const year=new Date().getFullYear();
+  const used=db.tresorerieMvt.map(x=>Number(String(x.numero||'').match(/(\d+)$/)?.[1]||0));
+  return`TR-${year}-${String(Math.max(0,...used)+1).padStart(4,'0')}`;
+};
 const audit=(user,action,collection,record,fields=[],note='')=>{
   db.journal.push({id:++db.seq,date:new Date().toISOString(),user:user.nom,role:user.role,action,collection,
-    recordId:record?.id,reference:record?.num||record?.ref||record?.nom||`#${record?.id}`,fields:[...new Set(fields)],note});
+    recordId:record?.id,reference:record?.num||record?.numero||record?.ref||record?.nom||`#${record?.id}`,fields:[...new Set(fields)],note});
 };
 function alertes(user){
   const today=new Date().toISOString().slice(0,10);
@@ -120,13 +116,14 @@ function alertes(user){
     const minimum=Number(a.stockMin||0),available=Object.entries(db.stock).filter(([key])=>key.startsWith(a.id+':')).reduce((s,[,q])=>s+Number(q||0),0);
     return minimum>0&&available<=minimum?[{article:a.nom,available,minimum}]:[];
   });
-  let factures=[],marches=[],appels=[],cautions=[],travaux=[];
+  let factures=[],marches=[],appels=[],cautions=[],travaux=[],tresorerie=[];
   if(['patron','comptable','secretariat'].includes(user.role)){
     factures=db.documents.filter(d=>['facture','facture_f'].includes(d.type)&&d.statut==='validé'&&d.echeance&&d.echeance<today)
       .map(d=>{
         const total=totalFacture(d),solde=Math.max(0,total-Number(d.regle||0)),tier=db[d.type==='facture'?'clients':'fournisseurs'].find(x=>x.id==d.tiers);
         return{num:d.num,type:d.type,echeance:d.echeance,tier:tier?.nom||'—',solde};
       }).filter(d=>d.solde>0.009);
+    // Même règle que l'interface : factures validées et encaissements.
     const sumFor=(list,id,key)=>list.filter(x=>x.chantier==id).reduce((s,x)=>s+Number(x[key]||0),0);
     const validated=db.facturesMarche.filter(f=>['Validée','Clôturée'].includes(f.statut));
     marches=db.chantiers.map(c=>{
@@ -195,17 +192,24 @@ function alertes(user){
       db.decomptesProvisoires.filter(d=>d.chantier===m.id&&d.statut==='Validée'&&d.date&&now-Date.parse(d.date)>Number(db.parametres.delaiEncaissementJours||30)*86400000&&!db.encaissements.some(e=>e.decompte===d.numero)).forEach(d=>travaux.push({marche:m.nom,reference:d.numero,statut:'Décompte sans encaissement après le délai prévu'}));
       if(m.statut==='Clôturé'&&db.cautions.some(c=>c.lienType==='Marché'&&c.lienId===m.id&&c.statut!=='Restituée'))travaux.push({marche:m.nom,statut:'Marché clôturé avec des cautions non restituées'});
     });
+    db.tresorerieMvt.filter(x=>x.statut!=='Annulé').forEach(x=>{
+      const who=x.sousTraitant?db.sousTraitants.find(s=>s.id==x.sousTraitant)?.nom||x.beneficiaire||'Sous-traitant':x.beneficiaire||x.categorie||'Trésorerie';
+      if(x.statut==='Prévu'&&x.date&&x.date<today)
+        tresorerie.push({numero:x.numero,beneficiaire:who,date:x.date,montant:Number(x.montant||0),statut:'Paiement prévu échu'});
+      if(x.statutFacture==='À régulariser')
+        tresorerie.push({numero:x.numero,beneficiaire:who,date:x.date,montant:Number(x.montant||0),statut:'Facture sous-traitant à régulariser'});
+    });
   }
   if(user.role==='chefChantier'){
     db.chantiers.forEach(m=>{const prices=db.bordereauPrix.filter(p=>p.chantier===m.id),latest=db.situations.filter(s=>s.chantier===m.id).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.id-a.id)[0];for(const p of prices){const ratio=Number((latest?.lignes||[]).find(l=>String(l.numero)===String(p.numero))?.quantite||0)/(Number(p.quantite)||1);if(ratio>=.9)travaux.push({marche:m.nom,ligne:p.designation,avancement:Math.round(ratio*100),statut:ratio>=1?'Quantité prévue atteinte ou dépassée':'Alerte à 90 %'})}});
   }
-  return{stock,factures,marches,appels,cautions,travaux};
+  return{stock,factures,marches,appels,cautions,travaux,tresorerie};
 }
 const mv=(a,d,q)=>{const k=a+':'+d;db.stock[k]=Math.round(((db.stock[k]||0)+q)*1e4)/1e4};
 const tot=a=>Object.entries(db.stock).filter(([k])=>k.split(':')[0]==a).reduce((s,[,v])=>s+v,0);
-const qm=l=>{const a=art(l.art);return l.kg&&a.kgm?l.qte/a.kgm:+l.qte};
+const qm=l=>{const a=art(l.art);return l.kg&&a.kgm?l.qte/a.kgm:+l.qte};      // tôle achetée au kilo -> mètres
 const pm=l=>{const a=art(l.art);return l.kg&&a.kgm?l.pu*a.kgm:+l.pu};
-const avg=(a,q,p)=>{const A=art(a),t=Math.max(tot(a),0);A.prix=Math.round(((A.prix||0)*t+p*q)/(t+q)*100)/100};
+const avg=(a,q,p)=>{const A=art(a),t=Math.max(tot(a),0);A.prix=Math.round(((A.prix||0)*t+p*q)/(t+q)*100)/100}; // prix moyen
 const out=(a,d,q)=>{if((db.stock[a+':'+d]||0)<q-1e-9)throw new Error('Stock insuffisant : '+art(a).nom);mv(a,d,-q)};
 const numeric=(value,min=0)=>Number.isFinite(Number(value))&&Number(value)>=min;
 const importCost=d=>{
@@ -333,7 +337,7 @@ function action({id,a}){
     if(d.type==='br')L.forEach(l=>{avg(l.art,qm(l),pm(l));mv(l.art,d.depot,qm(l))});
     else if(d.type==='bl')L.forEach(l=>out(l.art,d.depot,qm(l)));
     else if(d.type==='transfert')L.forEach(l=>{out(l.art,d.depot,qm(l));mv(l.art,d.depot2,qm(l))});
-    else if(d.type==='bf'){
+    else if(d.type==='bf'){ // composants pris au Magasin Principale (1), article fini -> Produits finis (3)
       const n=db.nomenclatures.find(x=>x.art==d.art);if(!n)throw new Error('Aucune nomenclature pour cet article');
       let c=(+n.frais||0)*d.qte+(+d.frais||0);
       n.lignes.forEach(l=>{out(l.art,1,l.qte*d.qte);c+=(art(l.art).prix||0)*l.qte*d.qte});
@@ -349,65 +353,13 @@ function action({id,a}){
 const ROLEDOC = { atelier: ['bf', 'transfert'], magasinier: ['bc', 'br', 'bl', 'transfert', 'bf'] };
 const okType = (role, t) => !ROLEDOC[role] || ROLEDOC[role].includes(t);
 const sessions = new Map();
-
-const ALL_COLLECTIONS = [
-  'clients', 'fournisseurs', 'articles', 'depots', 'users',
-  'documents', 'nomenclatures', 'chantiers', 'decomptes', 'paiements',
-  'avenants', 'couts', 'phases', 'echeanciers',
-  'appelsOffres', 'comptesBancaires', 'cautions', 'bordereauPrix',
-  'situations', 'attachements', 'facturesMarche', 'decomptesProvisoires', 'encaissements',
-  'importations'
-];
-
-function getInitPayload(user) {
-  const payload = {
-    user: { nom: user.nom, role: user.role, droits: P[user.role] },
-    stock: (P[user.role] || {}).stock ? db.stock : undefined,
-    parametres: (() => {
-      const s = { ...(db.parametres || {}) };
-      if (!['patron', 'comptable'].includes(user.role)) { delete s.banque; delete s.rib; }
-      return s;
-    })()
-  };
-  for (const coll of ALL_COLLECTIONS) {
-    const droit = (P[user.role] || {})[coll];
-    if (!F[coll] || !droit) continue;
-    payload[coll] = db[coll]
-      .filter(x => coll !== 'documents' || okType(user.role, x.type))
-      .map(({ pass, ...r }) => {
-        if (['atelier', 'chefChantier'].includes(user.role)) {
-          ['prix', 'puHT', 'montant', 'montantHT', 'montantTTC', 'estimationTTC', 'cautionProvisoireMontant', 'retenue', 'revision', 'acomptesDeduits'].forEach(k => delete r[k]);
-          if (r.lignes) r = { ...r, lignes: r.lignes.map(({ pu, puHT, montant, ...l }) => l) };
-        }
-        return r;
-      });
-  }
-  return payload;
-}
-
-const send = (res, code, obj, h = {}) => {
-  const raw = Buffer.from(JSON.stringify(obj));
-  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h };
-  if (raw.length > 1024 && /\bgzip\b/.test(res.req?.headers?.['accept-encoding'] || '')) {
-    const gz = zlib.gzipSync(raw);
-    headers['Content-Encoding'] = 'gzip';
-    headers['Content-Length'] = gz.length;
-    res.writeHead(code, headers);
-    return res.end(gz);
-  }
-  headers['Content-Length'] = raw.length;
-  res.writeHead(code, headers);
-  res.end(raw);
-};
-
-const cachedIndexHtml = fs.readFileSync(path.join(__dirname, 'index.html'));
+const send = (res, code, obj, h = {}) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', ...h }); res.end(JSON.stringify(obj)); };
 
 http.createServer((req, res) => {
-  res.req = req;
   const url = new URL(req.url, 'http://x');
   if (req.method === 'GET' && url.pathname === '/') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(cachedIndexHtml);
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(fs.readFileSync(path.join(__dirname, 'index.html')));
   }
   let body = '';
   req.on('data', c => { body += c; if (body.length > 1e6) req.destroy(); });
@@ -415,7 +367,7 @@ http.createServer((req, res) => {
     let data = {}; try { data = body ? JSON.parse(body) : {}; } catch { return send(res, 400, { erreur: 'Données invalides' }); }
     const tok = (/sid=(\w+)/.exec(req.headers.cookie || '') || [])[1];
     const user = sessions.get(tok);
-    const parts = url.pathname.split('/').filter(Boolean);
+    const parts = url.pathname.split('/').filter(Boolean); // api/xxx
 
     if (parts[1] === 'login' && req.method === 'POST') {
       const u = db.users.find(x => x.login === data.login);
@@ -424,9 +376,6 @@ http.createServer((req, res) => {
       return send(res, 200, { nom: u.nom, role: u.role, droits: P[u.role] }, { 'Set-Cookie': `sid=${t}; HttpOnly; SameSite=Strict; Path=/` });
     }
     if (!user) return send(res, 401, { erreur: 'Connexion requise' });
-    if (parts[1] === 'init' && req.method === 'GET') {
-      return send(res, 200, getInitPayload(user));
-    }
     if (parts[1] === 'me') return send(res, 200, { nom: user.nom, role: user.role, droits: P[user.role] });
     if (parts[1] === 'logout') { sessions.delete(tok); return send(res, 200, {}); }
     if(parts[1]==='marche'&&parts[2]==='deverrouiller'&&req.method==='POST'){
@@ -468,6 +417,7 @@ http.createServer((req, res) => {
         const priceRows=db.bordereauPrix.filter(x=>x.chantier===market.id),sourceLines=source.lignes||[];
         const missing=sourceLines.find(l=>!priceRows.some(x=>String(x.numero)===String(l.numero)));
         if(missing)return send(res,400,{erreur:`Prix ${missing.numero} introuvable dans le bordereau du marché`});
+        // La situation est cumulative : on ne facture que ce qui ne l'a pas déjà été.
         const billedLines=db.facturesMarche.filter(x=>x.chantier===market.id).flatMap(x=>x.lignes||[]);
         const lines=sourceLines.map(l=>{
           const price=priceRows.find(x=>String(x.numero)===String(l.numero)),puHT=Number(price.puHT||0),quantiteCumul=Number(l.quantite||0),
@@ -799,6 +749,49 @@ http.createServer((req, res) => {
         o.montantHT=ht;o.montant=ht;o.tva=rate;o.montantTTC=ttc;o.plafondRG=ceilingRaw;
         if(o.localites!==undefined&&typeof o.localites==='string')o.localites=o.localites.split(',').map(x=>x.trim()).filter(Boolean);
       }
+      if(coll==='sousTraitants'){
+        o.nom=String(o.nom||'').trim();
+        if(o.tarif!==undefined&&o.tarif!==''){
+          if(!Number.isFinite(Number(o.tarif))||Number(o.tarif)<0)return send(res,400,{erreur:'Le tarif convenu doit être positif ou nul'});
+          o.tarif=Number(o.tarif);
+        }
+      }
+      if(coll==='tresorerieMvt'){
+        const sens=o.sens||r?.sens||'Sortie';
+        if(!['Sortie','Entrée'].includes(sens))return send(res,400,{erreur:'Sens invalide (Sortie ou Entrée)'});
+        o.sens=sens;
+        const date=o.date!==undefined?o.date:r?.date;
+        if(!validDate(date))return send(res,400,{erreur:'Date du mouvement invalide'});
+        const montant=o.montant!==undefined?Number(o.montant):Number(r?.montant);
+        if(!Number.isFinite(montant)||montant<=0)return send(res,400,{erreur:'Le montant doit être supérieur à zéro'});
+        o.montant=Math.round(montant*100)/100;
+        const mode=o.mode||r?.mode||'Espèces';
+        if(!['Espèces','Chèque','Virement','Effet'].includes(mode))return send(res,400,{erreur:'Mode de paiement invalide'});
+        o.mode=mode;
+        const statut=o.statut||r?.statut||'Payé';
+        if(!['Payé','Avance','Prévu','Annulé'].includes(statut))return send(res,400,{erreur:'Statut invalide'});
+        o.statut=statut;
+        const statutFacture=o.statutFacture||r?.statutFacture||(sens==='Entrée'?'Sans objet':'Non facturé');
+        if(!['Non facturé','À régulariser','Facturé','Sans objet'].includes(statutFacture))return send(res,400,{erreur:'Statut de facturation invalide'});
+        o.statutFacture=statutFacture;
+        if(o.sousTraitant!==undefined&&o.sousTraitant!==''){
+          if(!db.sousTraitants.some(x=>x.id===Number(o.sousTraitant)))return send(res,400,{erreur:'Sous-traitant introuvable'});
+          o.sousTraitant=Number(o.sousTraitant);
+        }
+        if(o.chantier!==undefined&&o.chantier!==''){
+          if(!db.chantiers.some(x=>x.id===Number(o.chantier)))return send(res,400,{erreur:'Marché introuvable'});
+          o.chantier=Number(o.chantier);
+        }
+        if(o.compteBancaire!==undefined&&o.compteBancaire!==''){
+          if(!db.comptesBancaires.some(x=>x.id===Number(o.compteBancaire)))return send(res,400,{erreur:'Compte bancaire introuvable'});
+          o.compteBancaire=Number(o.compteBancaire);
+        }
+        const subId=o.sousTraitant!==undefined?o.sousTraitant:r?.sousTraitant;
+        const benef=String(o.beneficiaire!==undefined?o.beneficiaire:r?.beneficiaire||'').trim();
+        if(!subId&&!benef&&sens==='Sortie'&&['Sous-traitant (non facturé)','Avance sous-traitant'].includes(o.categorie||r?.categorie))
+          return send(res,400,{erreur:'Sélectionnez un sous-traitant ou indiquez le bénéficiaire'});
+        if(!r)o.numero=nextTrNumber();
+      }
       if (r) Object.assign(r, o); else {
         r = { id: ++db.seq, ...o };
         if(coll==='situations'||coll==='decomptesProvisoires'||coll==='attachements'||coll==='facturesMarche'||coll==='encaissements')if(!r.statut)r.statut='Brouillon';
@@ -818,15 +811,17 @@ http.createServer((req, res) => {
       if (coll === 'users' && (id === user.id || db.users.filter(x => x.role === 'patron').length < 2 && db.users.find(x => x.id === id)?.role === 'patron'))
         return send(res, 400, { erreur: 'Impossible de supprimer ce compte' });
       if (coll === 'chantiers') {
-        const linked=['decomptes','paiements','avenants','couts','phases','echeanciers','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements'].some(k=>db[k].some(x=>x.chantier==id))||db.cautions.some(x=>x.lienType==='Marché'&&x.lienId===id);
+        const linked=['decomptes','paiements','avenants','couts','phases','echeanciers','bordereauPrix','situations','attachements','facturesMarche','decomptesProvisoires','encaissements','tresorerieMvt'].some(k=>db[k].some(x=>x.chantier==id))||db.cautions.some(x=>x.lienType==='Marché'&&x.lienId===id);
         if(linked)return send(res,400,{erreur:'Impossible de supprimer ce marché : des opérations y sont liées'});
       }
+      if(coll==='sousTraitants'&&db.tresorerieMvt.some(x=>x.sousTraitant==id))
+        return send(res,400,{erreur:'Ce sous-traitant est lié à des dépenses de trésorerie et ne peut pas être supprimé'});
       if(coll==='articles'){
         const uses=x=>x.art==id||(x.lignes||x.articles||[]).some(l=>l.art==id);
         if([...db.documents,...db.nomenclatures,...db.importations].some(uses)||Object.entries(db.stock).some(([k,q])=>k.split(':')[0]==id&&Math.abs(q)>1e-9))
           return send(res,400,{erreur:'Cet article est utilisé (document, stock, nomenclature ou importation) : suppression impossible'});
       }
-      if(coll==='comptesBancaires'&&db.cautions.some(x=>x.compteBancaire===id))return send(res,400,{erreur:'Ce compte est utilisé par une caution et ne peut pas être supprimé'});
+      if(coll==='comptesBancaires'&&(db.cautions.some(x=>x.compteBancaire===id)||db.tresorerieMvt.some(x=>x.compteBancaire===id)))return send(res,400,{erreur:'Ce compte est utilisé par une caution ou un mouvement de trésorerie et ne peut pas être supprimé'});
       if(coll==='appelsOffres'&&(db.cautions.some(x=>x.lienType==='Appel d’offres'&&x.lienId===id)||db.chantiers.some(x=>x.aoOrigine===id)))
         return send(res,400,{erreur:'Cet appel d’offres est lié à une caution ou à un marché et ne peut pas être supprimé'});
       if(coll==='decomptes'&&String(removed?.statut||'').toLowerCase()==='validé')return send(res,400,{erreur:'Décompte validé : modification ou suppression impossible'});
